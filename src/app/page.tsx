@@ -11,7 +11,6 @@ import { websiteSchema } from "@/lib/seo/schema";
 import { pageMetadata } from "@/lib/seo/site";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { ReferencesSection } from "@/components/sections/references";
-import { SeoAnalysisCta } from "@/components/sections/seo-analysis-cta";
 import { SectorLinks } from "@/components/sections/sector-links";
 import type { Metadata } from "next";
 
@@ -94,7 +93,6 @@ export default async function Home() {
                     </Link>
                   </Button>
                 </div>
-                <SeoAnalysisCta locale="tr" />
               </div>
             </div>
           </div>

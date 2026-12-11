@@ -37,6 +37,7 @@ const NAV: Record<Locale, {
             { name: "Raporlama & Analiz", href: "/hizmetler/raporlama-analiz" },
             { name: "Sağlık Turizmi Pazarlama", href: "/hizmetler/saglik-turizmi-dijital-pazarlama" },
             { name: "Otel & Turizm Pazarlama", href: "/hizmetler/otel-turizm-dijital-pazarlama" },
+            { name: "Hizmet Paketleri", href: "/hizmet-paketleri" },
         ],
         company: [
             { name: "Hakkımızda", href: "/hakkimizda" },
@@ -68,6 +69,7 @@ const NAV: Record<Locale, {
             { name: "Analytics & Reporting", href: "/en/services/analytics-reporting" },
             { name: "Health Tourism Marketing", href: "/en/services/health-tourism-marketing" },
             { name: "Hotel & Travel Marketing", href: "/en/services/hotel-travel-marketing" },
+            { name: "Service Packages", href: "/en/service-packages" },
         ],
         company: [
             { name: "About", href: "/en/about" },

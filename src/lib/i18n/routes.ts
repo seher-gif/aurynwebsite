@@ -22,6 +22,7 @@ export const ROUTE_PAIRS: Array<{ tr: string; en: string }> = [
     { tr: "/hizmetler/raporlama-analiz", en: "/en/services/analytics-reporting" },
     { tr: "/hizmetler/saglik-turizmi-dijital-pazarlama", en: "/en/services/health-tourism-marketing" },
     { tr: "/hizmetler/otel-turizm-dijital-pazarlama", en: "/en/services/hotel-travel-marketing" },
+    { tr: "/hizmet-paketleri", en: "/en/service-packages" },
     { tr: "/seo-analizi", en: "/en/seo-analysis" },
     { tr: "/blog", en: "/en/blog" },
     { tr: "/referanslar", en: "/en/case-studies" },

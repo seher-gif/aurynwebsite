@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { PackageCheck } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n/routes";
+import { PACKAGES_PATHS, PRICE_SUFFIX, formatPrice, getGroup, getPackage, packageInquiry, type ServicePackage } from "@/lib/packages";
 
 const MESSAGES = {
     tr: {
@@ -58,6 +61,11 @@ const STRINGS = {
         successCta: "Yeni Mesaj Gönder",
         errorSubmit: "Mesajınız gönderilemedi. Lütfen tekrar deneyin.",
         errorGeneric: "Bir hata oluştu. Lütfen tekrar deneyin.",
+        packageLabel: "Seçtiğiniz paket",
+        packageInfo: "Paket içeriği mesaj alanına eklendi. Bilgilerinizi bırakın; ekibimiz sizinle doğrudan telefon veya e-posta ile iletişime geçsin.",
+        packageChange: "Paketi değiştir",
+        packageSuccessTitle: "Paket talebiniz bize ulaştı!",
+        packageSuccessBody: "Ekibimiz en kısa sürede sizinle doğrudan iletişime geçecek.",
     },
     en: {
         labels: { name: "Full Name", email: "Email", phone: "Phone", company: "Company (Optional)", subject: "Subject", message: "Your Message" },
@@ -73,22 +81,39 @@ const STRINGS = {
         successCta: "Send Another Message",
         errorSubmit: "Your message could not be sent. Please try again.",
         errorGeneric: "Something went wrong. Please try again.",
+        packageLabel: "Selected package",
+        packageInfo: "The package details have been added to the message. Leave your details and our team will contact you directly by phone or email.",
+        packageChange: "Change package",
+        packageSuccessTitle: "We've received your package request!",
+        packageSuccessBody: "Our team will contact you directly as soon as possible.",
     },
 };
 
 export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
+    const [selectedPackage, setSelectedPackage] = useState<ServicePackage | null>(null);
     const t = STRINGS[locale];
 
     const {
         register,
         handleSubmit,
         reset,
+        setValue,
         formState: { errors },
     } = useForm<FormData>({
         resolver: zodResolver(buildSchema(locale)),
     });
+
+    // Hizmet paketleri sayfasından ?paket=<id> ile gelindiyse konu ve mesajı paket içeriğiyle doldur
+    useEffect(() => {
+        const pkg = getPackage(new URLSearchParams(window.location.search).get("paket"));
+        if (!pkg) return;
+        const { subject, message } = packageInquiry(pkg, locale);
+        setValue("subject", subject);
+        setValue("message", message);
+        setSelectedPackage(pkg);
+    }, [locale, setValue]);
 
     const onSubmit = async (data: FormData) => {
         setIsSubmitting(true);
@@ -116,14 +141,34 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
         <>
             {isSuccess ? (
                 <div className="text-center py-12">
-                    <h3 className="text-2xl font-bold text-auryn-magenta">{t.successTitle}</h3>
-                    <p className="mt-4 text-gray-400">{t.successBody}</p>
-                    <Button onClick={() => setIsSuccess(false)} className="mt-8 bg-white/10 hover:bg-white/20 text-white border-0">
+                    <h3 className="text-2xl font-bold text-auryn-magenta">{selectedPackage ? t.packageSuccessTitle : t.successTitle}</h3>
+                    <p className="mt-4 text-gray-400">{selectedPackage ? t.packageSuccessBody : t.successBody}</p>
+                    <Button onClick={() => { setIsSuccess(false); setSelectedPackage(null); }} className="mt-8 bg-white/10 hover:bg-white/20 text-white border-0">
                         {t.successCta}
                     </Button>
                 </div>
             ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                    {selectedPackage && (
+                        <div className="rounded-2xl border border-auryn-magenta/50 bg-auryn-magenta/10 p-5">
+                            <div className="flex items-start gap-3">
+                                <PackageCheck className="mt-0.5 flex-none text-auryn-magenta" style={{ width: 22, height: 22 }} aria-hidden="true" />
+                                <div className="min-w-0 flex-1">
+                                    <p className="text-xs font-semibold text-gray-400">{t.packageLabel}</p>
+                                    <p className="mt-1 font-semibold text-white">
+                                        {selectedPackage.name[locale]} · {getGroup(selectedPackage.group).title[locale]}
+                                    </p>
+                                    <p className="text-sm text-gray-300">
+                                        {formatPrice(selectedPackage.price, locale)} {PRICE_SUFFIX[locale]}
+                                    </p>
+                                    <p className="mt-3 text-sm text-gray-300">{t.packageInfo}</p>
+                                    <Link href={PACKAGES_PATHS[locale]} className="mt-2 inline-block text-sm font-semibold text-auryn-magenta hover:underline">
+                                        {t.packageChange}
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+                    )}
                     {/* Honeypot: invisible to real users, catches bots */}
                     <input
                         type="text"
@@ -215,7 +260,7 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                             <div className="mt-2.5">
                                 <textarea
                                     id="message"
-                                    rows={4}
+                                    rows={selectedPackage ? 12 : 4}
                                     {...register("message")}
                                     className="block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all resize-none"
                                     placeholder={t.placeholders.message}

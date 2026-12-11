@@ -88,7 +88,7 @@ export default function IletisimPage() {
                             </div>
                         </div>
 
-                        <div className="bg-white/5 p-8 rounded-3xl border border-white/10 backdrop-blur-md">
+                        <div id="form" className="scroll-mt-28 bg-white/5 p-8 rounded-3xl border border-white/10 backdrop-blur-md">
                             <ContactForm />
                         </div>
                     </div>

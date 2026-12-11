@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { CheckCircle, XCircle, AlertTriangle } from "lucide-react";
@@ -119,15 +119,29 @@ export function SeoAnalyzer({ locale = "tr" }: { locale?: Locale }) {
     const [analysis, setAnalysis] = useState<SEOAnalysisResult | null>(null);
     const [showEmailPrompt, setShowEmailPrompt] = useState(false);
 
-    async function handleAnalyze() {
-        if (!domain) return;
+    // Anasayfadaki hızlı analiz kutusundan ?site=ornek.com ile gelindiyse alanı doldurup analizi başlat
+    const autoStarted = useRef(false);
+    useEffect(() => {
+        if (autoStarted.current) return;
+        autoStarted.current = true;
+        const site = new URLSearchParams(window.location.search).get("site")?.trim();
+        if (site && site.length <= 200) {
+            setDomain(site);
+            void handleAnalyze(site);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    async function handleAnalyze(value?: string) {
+        const target = (value ?? domain).trim();
+        if (!target) return;
 
         setLoading(true);
         try {
             const response = await fetch('/api/seo/analyze', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ url: domain, locale }),
+                body: JSON.stringify({ url: target, locale }),
             });
 
             if (response.ok) {
@@ -202,7 +216,7 @@ export function SeoAnalyzer({ locale = "tr" }: { locale?: Locale }) {
                                     />
                                 </div>
                                 <Button
-                                    onClick={handleAnalyze}
+                                    onClick={() => handleAnalyze()}
                                     disabled={loading || !domain}
                                     className="bg-gradient-to-r from-auryn-magenta to-auryn-purple hover:opacity-90 text-white font-semibold px-8 py-6 h-auto rounded-xl transition-all shadow-lg shadow-auryn-magenta/25"
                                 >

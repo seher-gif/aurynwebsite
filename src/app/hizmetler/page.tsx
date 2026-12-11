@@ -2,7 +2,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { BarChart2, Globe, HeartPulse, Megaphone, PenTool, Search, TrendingUp, ArrowRight } from "lucide-react";
+import { BarChart2, Globe, HeartPulse, Hotel, Megaphone, PenTool, Search, TrendingUp, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/site";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -57,6 +57,12 @@ const services = [
         description: 'Klinik ve hastaneler için çok dilli SEO, Google Ads ve Meta reklamlarıyla uluslararası hasta talebini artırın. Mevzuata ve platform politikalarına uyumlu çalışıyoruz.',
         icon: HeartPulse,
         href: '/hizmetler/saglik-turizmi-dijital-pazarlama',
+    },
+    {
+        name: 'Otel, Turizm ve Seyahat Acenteleri',
+        description: 'Oteller, tur operatörleri ve seyahat acenteleri için SEO, Google Otel Reklamları, Google Ads ve Meta reklamlarıyla doğrudan rezervasyonları artırın.',
+        icon: Hotel,
+        href: '/hizmetler/otel-turizm-dijital-pazarlama',
     },
 ];
 

@@ -9,6 +9,8 @@ import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { pageMetadata } from "@/lib/seo/site";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { ReferencesSection } from "@/components/sections/references";
+import { SeoAnalysisCta } from "@/components/sections/seo-analysis-cta";
+import { SectorLinks } from "@/components/sections/sector-links";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
@@ -57,7 +59,7 @@ export default function EnglishHome() {
                                 <p className="mt-6 text-lg leading-8 text-gray-400 font-body max-w-2xl mx-auto">
                                     Auryn combines search performance, advertising, content and analytics to turn digital visibility into measurable growth.
                                 </p>
-                                <div className="mt-10 flex items-center justify-center gap-x-6">
+                                <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-x-6">
                                     <Button size="lg" className="bg-gradient-to-r from-auryn-magenta to-auryn-purple hover:opacity-90 text-white border-0 h-12 px-8 text-base rounded-xl transition-transform hover:scale-105" asChild>
                                         <Link href="/en/seo-analysis">Start Free SEO Analysis</Link>
                                     </Button>
@@ -67,6 +69,7 @@ export default function EnglishHome() {
                                         </Link>
                                     </Button>
                                 </div>
+                                <SeoAnalysisCta locale="en" />
                             </div>
                         </div>
                     </div>
@@ -113,6 +116,7 @@ export default function EnglishHome() {
                                 </div>
                             ))}
                         </dl>
+            <SectorLinks locale="en" />
                     </div>
                 </div>
 

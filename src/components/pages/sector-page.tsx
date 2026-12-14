@@ -47,6 +47,8 @@ export interface SectorContent {
     segmentsTitle?: string;
     segmentsIntro?: string;
     segments?: { title: string; description: string }[];
+    subPagesTitle?: string;
+    subPages?: { title: string; description: string; href: string }[];
 }
 
 export function SectorPage({
@@ -121,6 +123,23 @@ export function SectorPage({
                                         <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
                                         <p className="text-sm text-gray-400">{item.description}</p>
                                     </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                )}
+
+                {/* Alt sayfalar (optional) */}
+                {c.subPages && (
+                    <section className="py-20 bg-black">
+                        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                            <h2 className="text-3xl md:text-4xl font-bold text-white mb-10 text-center">{c.subPagesTitle}</h2>
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {c.subPages.map((item) => (
+                                    <Link key={item.href} href={item.href} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 hover:border-auryn-magenta/60 transition-colors">
+                                        <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
+                                        <p className="text-sm text-gray-400">{item.description}</p>
+                                    </Link>
                                 ))}
                             </div>
                         </div>

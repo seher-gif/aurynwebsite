@@ -38,6 +38,11 @@ const NAV: Record<Locale, {
             { name: "Sağlık Turizmi Pazarlama", href: "/hizmetler/saglik-turizmi-dijital-pazarlama" },
             { name: "Otel & Turizm Pazarlama", href: "/hizmetler/otel-turizm-dijital-pazarlama" },
             { name: "Hizmet Paketleri", href: "/hizmet-paketleri" },
+            { name: "E-ticaret Pazarlama", href: "/e-ticaret" },
+            { name: "Trendyol Mağaza Yönetimi", href: "/e-ticaret/trendyol-magaza-yonetimi" },
+            { name: "Hepsiburada Mağaza Yönetimi", href: "/e-ticaret/hepsiburada-magaza-yonetimi" },
+            { name: "ChatGPT Reklamları", href: "/hizmetler/chatgpt-reklamlari" },
+            { name: "TikTok Reklamları", href: "/hizmetler/tiktok-reklamlari" },
         ],
         company: [
             { name: "Hakkımızda", href: "/hakkimizda" },

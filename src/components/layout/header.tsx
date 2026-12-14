@@ -4,25 +4,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Globe, Search } from "lucide-react";
+import { Menu, X, Globe, Search, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { getAlternatePath, type Locale } from "@/lib/i18n/routes";
+import { ECOMMERCE_HUB, ECOMMERCE_PAGES, HEALTH_BASE, HEALTH_HUB, HEALTH_PAGES, SERVICE_MENU } from "@/lib/sector-nav";
 
-/** desktopHidden: masaüstünde logo zaten anasayfaya gittiği için menüde gösterilmez (yer kazanmak için). */
-type NavItem = { name: string; href: string; desktopHidden?: boolean };
+/** desktopHidden: masaüstünde yer kazanmak için gizlenir (Anasayfa = logo, İletişim = "Teklif Al" butonu). */
+type NavItem = { name: string; href: string; desktopHidden?: boolean; children?: { title: string; href: string }[] };
 
 const NAV: Record<Locale, NavItem[]> = {
     tr: [
         { name: "Anasayfa", href: "/", desktopHidden: true },
         { name: "Hakkımızda", href: "/hakkimizda" },
-        { name: "Hizmetler", href: "/hizmetler" },
+        { name: "Hizmetler", href: "/hizmetler", children: SERVICE_MENU },
         { name: "Paketler", href: "/hizmet-paketleri" },
         { name: "Otel & Turizm", href: "/hizmetler/otel-turizm-dijital-pazarlama" },
-        { name: "Sağlık Turizmi", href: "/hizmetler/saglik-turizmi-dijital-pazarlama" },
+        { name: "Sağlık Turizmi", href: HEALTH_HUB, children: HEALTH_PAGES.map((p) => ({ title: p.title, href: `${HEALTH_BASE}/${p.slug}` })) },
+        { name: "E-ticaret", href: ECOMMERCE_HUB, children: ECOMMERCE_PAGES.map((p) => ({ title: p.title, href: `${ECOMMERCE_HUB}/${p.slug}` })) },
         { name: "Referanslar", href: "/referanslar" },
         { name: "Blog", href: "/blog" },
-        { name: "İletişim", href: "/iletisim" },
+        { name: "İletişim", href: "/iletisim", desktopHidden: true },
     ],
     en: [
         { name: "Home", href: "/en", desktopHidden: true },
@@ -45,6 +47,8 @@ const STRINGS: Record<Locale, { seoAnalysis: string; seoAnalysisHref: string; ct
 export function Header({ locale = "tr" }: { locale?: Locale }) {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    // Açık olan alt menü (masaüstü: üzerine gelince, mobil: oka basınca)
+    const [openMenu, setOpenMenu] = useState<string | null>(null);
     const pathname = usePathname();
 
     useEffect(() => {
@@ -97,11 +101,45 @@ export function Header({ locale = "tr" }: { locale?: Locale }) {
                         <Menu className="h-6 w-6" aria-hidden="true" />
                     </button>
                 </div>
-                <div className="hidden xl:flex gap-x-4 2xl:gap-x-8">
+                <div className="hidden xl:flex gap-x-4">
                     {navigation.filter((item) => !item.desktopHidden).map((item) => (
-                        <Link key={item.name} href={item.href} className="whitespace-nowrap text-sm font-semibold leading-6 text-white transition-colors hover:text-auryn-magenta">
-                            {item.name}
-                        </Link>
+                        <div
+                            key={item.name}
+                            className="relative flex items-center"
+                            onMouseEnter={() => setOpenMenu(item.children ? item.name : null)}
+                            onMouseLeave={() => setOpenMenu(null)}
+                            onKeyDown={(e) => { if (e.key === "Escape") setOpenMenu(null); }}
+                            onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpenMenu(null); }}
+                        >
+                            <Link href={item.href} onClick={() => setOpenMenu(null)} className="whitespace-nowrap text-sm font-semibold leading-6 text-white transition-colors hover:text-auryn-magenta">
+                                {item.name}
+                            </Link>
+                            {item.children && (
+                                <>
+                                    <button
+                                        type="button"
+                                        className="ml-0.5 text-white/70 hover:text-auryn-magenta"
+                                        aria-label={`${item.name} alt menüsü`}
+                                        aria-expanded={openMenu === item.name}
+                                        onClick={() => setOpenMenu(openMenu === item.name ? null : item.name)}
+                                    >
+                                        <ChevronDown style={{ width: 14, height: 14 }} aria-hidden="true" />
+                                    </button>
+                                    {/* Bağlantılar arama motorları için her zaman HTML'de; yalnızca görünürlük değişir */}
+                                    <div className={cn("absolute left-0 top-full pt-3", openMenu === item.name ? "block" : "hidden")}>
+                                        <ul className="w-72 overflow-y-auto rounded-2xl border border-white/15 bg-neutral-900 p-2 shadow-2xl" style={{ maxHeight: "calc(100vh - 110px)" }}>
+                                            {item.children.map((child) => (
+                                                <li key={child.href}>
+                                                    <Link href={child.href} onClick={() => setOpenMenu(null)} className="block rounded-lg px-4 py-2 text-sm text-white hover:bg-white/5 hover:text-auryn-magenta">
+                                                        {child.title}
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </>
+                            )}
+                        </div>
                     ))}
                 </div>
                 <div className="hidden xl:flex xl:flex-1 xl:justify-end items-center gap-x-4">
@@ -145,14 +183,37 @@ export function Header({ locale = "tr" }: { locale?: Locale }) {
                         <div className="-my-6 divide-y divide-white/10">
                             <div className="space-y-2 py-6">
                                 {navigation.map((item) => (
-                                    <Link
-                                        key={item.name}
-                                        href={item.href}
-                                        className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 !text-white hover:bg-white/5 hover:!text-auryn-magenta transition-colors"
-                                        onClick={() => setMobileMenuOpen(false)}
-                                    >
-                                        {item.name}
-                                    </Link>
+                                    <div key={item.name}>
+                                        <div className="-mx-3 flex items-center">
+                                            <Link
+                                                href={item.href}
+                                                className="flex-1 rounded-lg px-3 py-2 text-base font-semibold leading-7 !text-white hover:bg-white/5 hover:!text-auryn-magenta transition-colors"
+                                                onClick={() => setMobileMenuOpen(false)}
+                                            >
+                                                {item.name}
+                                            </Link>
+                                            {item.children && (
+                                                <button
+                                                    type="button"
+                                                    className="p-3 text-white"
+                                                    aria-label={`${item.name} alt menüsü`}
+                                                    aria-expanded={openMenu === item.name}
+                                                    onClick={() => setOpenMenu(openMenu === item.name ? null : item.name)}
+                                                >
+                                                    <ChevronDown className={cn("h-5 w-5 transition-transform", openMenu === item.name && "rotate-180")} aria-hidden="true" />
+                                                </button>
+                                            )}
+                                        </div>
+                                        {item.children && (
+                                            <div className={cn("ml-3 border-l border-white/10 pl-3", openMenu === item.name ? "block" : "hidden")}>
+                                                {item.children.map((child) => (
+                                                    <Link key={child.href} href={child.href} className="block py-2 text-sm !text-gray-300 hover:!text-auryn-magenta" onClick={() => setMobileMenuOpen(false)}>
+                                                        {child.title}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
                                 ))}
                                 <Link
                                     href={switcherHref}

@@ -9,6 +9,8 @@ import * as z from "zod";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n/routes";
 import { PACKAGES_PATHS, PRICE_SUFFIX, formatPrice, getGroup, getPackage, packageInquiry, type ServicePackage } from "@/lib/packages";
+import { getTier, type Tier } from "@/lib/sector-tiers";
+import { topicTitle } from "@/lib/sector-nav";
 
 const MESSAGES = {
     tr: {
@@ -93,6 +95,7 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [selectedPackage, setSelectedPackage] = useState<ServicePackage | null>(null);
+    const [selectedTier, setSelectedTier] = useState<Tier | null>(null);
     const t = STRINGS[locale];
 
     const {
@@ -107,8 +110,20 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
 
     // Hizmet paketleri sayfasından ?paket=<id> ile gelindiyse konu ve mesajı paket içeriğiyle doldur
     useEffect(() => {
-        const pkg = getPackage(new URLSearchParams(window.location.search).get("paket"));
-        if (!pkg) return;
+        const params = new URLSearchParams(window.location.search);
+        const pkg = getPackage(params.get("paket"));
+        if (!pkg) {
+            // Sektör sayfalarından: fiyatsız paket (?paket=) ya da konu (?konu=). Bu sayfalar yalnızca Türkçe.
+            if (locale !== "tr") return;
+            const tier = getTier(params.get("paket"));
+            const topic = tier ? `${tier.name} (${tier.group})` : topicTitle(params.get("konu"));
+            if (!topic) return;
+            setValue("subject", `Talep: ${topic}`);
+            const details = tier ? `\n\nPaket içeriği:\n${tier.features.map((f) => `- ${f}`).join("\n")}` : "";
+            setValue("message", `Merhaba, ${topic} için görüşmek istiyorum.${details}\n\nWeb sitem / işletmem hakkında kısa bilgi:\n`);
+            setSelectedTier(tier ?? null);
+            return;
+        }
         const { subject, message } = packageInquiry(pkg, locale);
         setValue("subject", subject);
         setValue("message", message);
@@ -141,9 +156,9 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
         <>
             {isSuccess ? (
                 <div className="text-center py-12">
-                    <h3 className="text-2xl font-bold text-auryn-magenta">{selectedPackage ? t.packageSuccessTitle : t.successTitle}</h3>
-                    <p className="mt-4 text-gray-400">{selectedPackage ? t.packageSuccessBody : t.successBody}</p>
-                    <Button onClick={() => { setIsSuccess(false); setSelectedPackage(null); }} className="mt-8 bg-white/10 hover:bg-white/20 text-white border-0">
+                    <h3 className="text-2xl font-bold text-auryn-magenta">{selectedPackage || selectedTier ? t.packageSuccessTitle : t.successTitle}</h3>
+                    <p className="mt-4 text-gray-400">{selectedPackage || selectedTier ? t.packageSuccessBody : t.successBody}</p>
+                    <Button onClick={() => { setIsSuccess(false); setSelectedPackage(null); setSelectedTier(null); }} className="mt-8 bg-white/10 hover:bg-white/20 text-white border-0">
                         {t.successCta}
                     </Button>
                 </div>
@@ -167,6 +182,13 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                                     </Link>
                                 </div>
                             </div>
+                        </div>
+                    )}
+                    {selectedTier && (
+                        <div className="rounded-2xl border border-auryn-magenta/50 bg-auryn-magenta/10 p-5">
+                            <p className="text-xs font-semibold text-gray-400">{t.packageLabel}</p>
+                            <p className="mt-1 font-semibold text-white">{selectedTier.name} · {selectedTier.group}</p>
+                            <p className="mt-3 text-sm text-gray-300">{t.packageInfo}</p>
                         </div>
                     )}
                     {/* Honeypot: invisible to real users, catches bots */}
@@ -260,7 +282,7 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                             <div className="mt-2.5">
                                 <textarea
                                     id="message"
-                                    rows={selectedPackage ? 12 : 4}
+                                    rows={selectedPackage || selectedTier ? 12 : 4}
                                     {...register("message")}
                                     className="block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all resize-none"
                                     placeholder={t.placeholders.message}

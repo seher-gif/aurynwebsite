@@ -2,7 +2,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { BarChart2, Globe, HeartPulse, Hotel, Megaphone, PenTool, Search, TrendingUp, ArrowRight } from "lucide-react";
+import { BarChart2, Globe, HeartPulse, Hotel, Megaphone, PenTool, Search, TrendingUp, ArrowRight, ShoppingCart, Bot, Video } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/site";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -63,6 +63,24 @@ const services = [
         description: 'Oteller, tur operatörleri ve seyahat acenteleri için SEO, Google Otel Reklamları, Google Ads ve Meta reklamlarıyla doğrudan rezervasyonları artırın.',
         icon: Hotel,
         href: '/hizmetler/otel-turizm-dijital-pazarlama',
+    },
+    {
+        name: 'E-ticaret Pazarlama ve Mağaza Yönetimi',
+        description: 'Reklam, SEO, site kurulumu ve Trendyol ile Hepsiburada mağaza yönetimini tek ekipten alın.',
+        icon: ShoppingCart,
+        href: '/e-ticaret',
+    },
+    {
+        name: 'ChatGPT Reklamları',
+        description: 'ChatGPT reklam hesabı kurulumu, politika uygunluğu, kampanya ve dönüşüm ölçümü.',
+        icon: Bot,
+        href: '/hizmetler/chatgpt-reklamlari',
+    },
+    {
+        name: 'TikTok Reklamları',
+        description: 'Kısa video kreatifleri, Spark Ads, hedefleme ve satış ölçümüyle TikTok Ads yönetimi.',
+        icon: Video,
+        href: '/hizmetler/tiktok-reklamlari',
     },
 ];
 

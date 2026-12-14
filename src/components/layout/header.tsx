@@ -8,20 +8,20 @@ import { Menu, X, Globe, Search, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { getAlternatePath, type Locale } from "@/lib/i18n/routes";
-import { ECOMMERCE_HUB, ECOMMERCE_PAGES, HEALTH_BASE, HEALTH_HUB, HEALTH_PAGES, SERVICE_MENU } from "@/lib/sector-nav";
+import { ECOMMERCE_HUB, ECOMMERCE_PAGES, HEALTH_BASE, HEALTH_HUB, HEALTH_PAGES, PLATFORM_BASE, SERVICE_MENU, platformLinks } from "@/lib/sector-nav";
 
 /** desktopHidden: masaüstünde yer kazanmak için gizlenir (Anasayfa = logo, İletişim = "Teklif Al" butonu). */
-type NavItem = { name: string; href: string; desktopHidden?: boolean; children?: { title: string; href: string }[] };
+type NavItem = { name: string; href: string; desktopHidden?: boolean; children?: { title: string; href: string }[]; platforms?: { title: string; href: string }[] };
 
 const NAV: Record<Locale, NavItem[]> = {
     tr: [
         { name: "Anasayfa", href: "/", desktopHidden: true },
         { name: "Hakkımızda", href: "/hakkimizda" },
-        { name: "Hizmetler", href: "/hizmetler", children: SERVICE_MENU },
+        { name: "Hizmetler", href: "/hizmetler", children: SERVICE_MENU, platforms: [{ title: "Tüm Platformlar", href: PLATFORM_BASE }, ...platformLinks()] },
         { name: "Paketler", href: "/hizmet-paketleri" },
-        { name: "Otel & Turizm", href: "/hizmetler/otel-turizm-dijital-pazarlama" },
-        { name: "Sağlık Turizmi", href: HEALTH_HUB, children: HEALTH_PAGES.map((p) => ({ title: p.title, href: `${HEALTH_BASE}/${p.slug}` })) },
-        { name: "E-ticaret", href: ECOMMERCE_HUB, children: ECOMMERCE_PAGES.map((p) => ({ title: p.title, href: `${ECOMMERCE_HUB}/${p.slug}` })) },
+        { name: "Otel & Turizm", href: "/hizmetler/otel-turizm-dijital-pazarlama", children: [{ title: "Otel & Turizm Pazarlama", href: "/hizmetler/otel-turizm-dijital-pazarlama" }], platforms: platformLinks("otel") },
+        { name: "Sağlık Turizmi", href: HEALTH_HUB, children: HEALTH_PAGES.map((p) => ({ title: p.title, href: `${HEALTH_BASE}/${p.slug}` })), platforms: platformLinks("saglik") },
+        { name: "E-ticaret", href: ECOMMERCE_HUB, children: ECOMMERCE_PAGES.map((p) => ({ title: p.title, href: `${ECOMMERCE_HUB}/${p.slug}` })), platforms: platformLinks("eticaret") },
         { name: "Referanslar", href: "/referanslar" },
         { name: "Blog", href: "/blog" },
         { name: "İletişim", href: "/iletisim", desktopHidden: true },
@@ -126,16 +126,23 @@ export function Header({ locale = "tr" }: { locale?: Locale }) {
                                         <ChevronDown style={{ width: 14, height: 14 }} aria-hidden="true" />
                                     </button>
                                     {/* Bağlantılar arama motorları için her zaman HTML'de; yalnızca görünürlük değişir */}
-                                    <div className={cn("absolute left-0 top-full pt-3", openMenu === item.name ? "block" : "hidden")}>
-                                        <ul className="w-72 overflow-y-auto rounded-2xl border border-white/15 bg-neutral-900 p-2 shadow-2xl" style={{ maxHeight: "calc(100vh - 110px)" }}>
-                                            {item.children.map((child) => (
-                                                <li key={child.href}>
-                                                    <Link href={child.href} onClick={() => setOpenMenu(null)} className="block rounded-lg px-4 py-2 text-sm text-white hover:bg-white/5 hover:text-auryn-magenta">
-                                                        {child.title}
-                                                    </Link>
-                                                </li>
+                                    <div className={cn("absolute top-full pt-3", openMenu === item.name ? "block" : "hidden")} style={item.name === "Hizmetler" ? { left: 0 } : { right: 0 }}>
+                                        <div className="flex overflow-y-auto rounded-2xl border border-white/15 bg-neutral-900 p-2 shadow-2xl" style={{ maxHeight: "calc(100vh - 110px)" }}>
+                                            {[{ heading: undefined, links: item.children }, { heading: "Reklam Platformları", links: item.platforms }].map((col) => col.links && (
+                                                <div key={col.heading ?? "ana"} className="flex-none" style={{ width: 260 }}>
+                                                    {col.heading && <p className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-gray-500">{col.heading}</p>}
+                                                    <ul>
+                                                        {col.links.map((child) => (
+                                                            <li key={child.href}>
+                                                                <Link href={child.href} onClick={() => setOpenMenu(null)} className="block rounded-lg px-4 py-2 text-sm text-white hover:bg-white/5 hover:text-auryn-magenta">
+                                                                    {child.title}
+                                                                </Link>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                </div>
                                             ))}
-                                        </ul>
+                                        </div>
                                     </div>
                                 </>
                             )}
@@ -206,10 +213,15 @@ export function Header({ locale = "tr" }: { locale?: Locale }) {
                                         </div>
                                         {item.children && (
                                             <div className={cn("ml-3 border-l border-white/10 pl-3", openMenu === item.name ? "block" : "hidden")}>
-                                                {item.children.map((child) => (
-                                                    <Link key={child.href} href={child.href} className="block py-2 text-sm !text-gray-300 hover:!text-auryn-magenta" onClick={() => setMobileMenuOpen(false)}>
-                                                        {child.title}
-                                                    </Link>
+                                                {[{ heading: undefined, links: item.children }, { heading: "Reklam Platformları", links: item.platforms }].map((col) => col.links && (
+                                                    <div key={col.heading ?? "ana"}>
+                                                        {col.heading && <p className="pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-500">{col.heading}</p>}
+                                                        {col.links.map((child) => (
+                                                            <Link key={child.href} href={child.href} className="block py-2 text-sm !text-gray-300 hover:!text-auryn-magenta" onClick={() => setMobileMenuOpen(false)}>
+                                                                {child.title}
+                                                            </Link>
+                                                        ))}
+                                                    </div>
                                                 ))}
                                             </div>
                                         )}

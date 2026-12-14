@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
 import { ROUTE_PAIRS } from '@/lib/i18n/routes'
-import { ECOMMERCE_HUB, ECOMMERCE_PAGES, HEALTH_BASE, HEALTH_PAGES } from '@/lib/sector-nav'
+import { ECOMMERCE_HUB, ECOMMERCE_PAGES, HEALTH_BASE, HEALTH_PAGES, PLATFORM_BASE, PLATFORM_PAGES } from '@/lib/sector-nav'
 import { getPublishedPosts } from '@/lib/blog/data'
 import { getPublishedCaseStudies } from '@/lib/case-studies/data'
 
@@ -46,6 +46,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/hizmetler/chatgpt-reklamlari',
         '/hizmetler/tiktok-reklamlari',
         ECOMMERCE_HUB,
+        PLATFORM_BASE,
+        ...PLATFORM_PAGES.map((p) => `${PLATFORM_BASE}/${p.slug}`),
         ...ECOMMERCE_PAGES.map((p) => `${ECOMMERCE_HUB}/${p.slug}`),
         ...HEALTH_PAGES.map((p) => `${HEALTH_BASE}/${p.slug}`),
     ]

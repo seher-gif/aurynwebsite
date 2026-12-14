@@ -1,6 +1,6 @@
 import { SectorPage, type SectorContent } from "@/components/pages/sector-page";
 import type { Locale } from "@/lib/i18n/routes";
-import { HEALTH_BASE, HEALTH_PAGES } from "@/lib/sector-nav";
+import { HEALTH_BASE, HEALTH_PAGES, platformLinks } from "@/lib/sector-nav";
 
 export const HEALTH_TOURISM_PATHS = {
     tr: "/hizmetler/saglik-turizmi-dijital-pazarlama",
@@ -13,7 +13,10 @@ const CONTENT: Record<Locale, SectorContent> = {
         breadcrumbServices: "Hizmetler",
         breadcrumbName: "Sağlık Turizmi Dijital Pazarlama",
         subPagesTitle: "Sağlık Turizmi Hizmet ve Paketleri",
-        subPages: HEALTH_PAGES.map((p) => ({ title: p.title, description: p.summary, href: `${HEALTH_BASE}/${p.slug}` })),
+        subPages: [
+            ...HEALTH_PAGES.map((p) => ({ title: p.title, description: p.summary, href: `${HEALTH_BASE}/${p.slug}` })),
+            ...platformLinks("saglik").map((p) => ({ title: p.title, description: p.summary, href: p.href })),
+        ],
         servicesPath: "/hizmetler",
         serviceDescription: "Klinik, hastane ve sağlık turizmi aracı kuruluşları için çok dilli SEO, Google Ads, Meta reklamları ve ölçümleme hizmeti.",
         serviceType: "Health tourism SEO and digital marketing",

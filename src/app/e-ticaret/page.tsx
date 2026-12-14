@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LandingPage } from "@/components/pages/landing-page";
 import { ECOMMERCE_HUB_CONTENT } from "@/lib/landing/ecommerce";
 import { pageMetadata } from "@/lib/seo/site";
-import { ECOMMERCE_HUB, ECOMMERCE_PAGES } from "@/lib/sector-nav";
+import { ECOMMERCE_HUB, ECOMMERCE_PAGES, platformLinks } from "@/lib/sector-nav";
 
 export const metadata: Metadata = pageMetadata({
     locale: "tr",
@@ -14,7 +14,8 @@ export const metadata: Metadata = pageMetadata({
 export default function EticaretPage() {
     const content = {
         ...ECOMMERCE_HUB_CONTENT,
-        sections: [{ h2: "E-ticaret hizmetlerimiz", cards: ECOMMERCE_PAGES.map((p): [string, string, string] => [p.title, p.summary, `${ECOMMERCE_HUB}/${p.slug}`]) }],
+        sections: [{ h2: "E-ticaret hizmetlerimiz", cards: ECOMMERCE_PAGES.map((p): [string, string, string] => [p.title, p.summary, `${ECOMMERCE_HUB}/${p.slug}`]) },
+            { h2: "Google ve Meta dışındaki reklam platformları", cards: platformLinks("eticaret").map((p): [string, string, string] => [p.title, p.summary, p.href]) }],
     };
     return (
         <LandingPage

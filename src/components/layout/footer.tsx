@@ -43,6 +43,7 @@ const NAV: Record<Locale, {
             { name: "Hepsiburada Mağaza Yönetimi", href: "/e-ticaret/hepsiburada-magaza-yonetimi" },
             { name: "ChatGPT Reklamları", href: "/hizmetler/chatgpt-reklamlari" },
             { name: "TikTok Reklamları", href: "/hizmetler/tiktok-reklamlari" },
+            { name: "Reklam Platformları", href: "/reklam-platformlari" },
         ],
         company: [
             { name: "Hakkımızda", href: "/hakkimizda" },

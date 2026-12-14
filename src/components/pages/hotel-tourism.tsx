@@ -1,6 +1,7 @@
 import { BarChart2, Hotel, MapPin, Megaphone, Plane, Search } from "lucide-react";
 import { SectorPage, type SectorContent } from "@/components/pages/sector-page";
 import type { Locale } from "@/lib/i18n/routes";
+import { platformLinks } from "@/lib/sector-nav";
 
 export const HOTEL_TOURISM_PATHS = {
     tr: "/hizmetler/otel-turizm-dijital-pazarlama",
@@ -14,6 +15,8 @@ const CONTENT: Record<Locale, SectorContent> = {
         breadcrumbHome: "Anasayfa",
         breadcrumbServices: "Hizmetler",
         breadcrumbName: "Otel, Turizm ve Seyahat Acenteleri Dijital Pazarlama",
+        subPagesTitle: "Otel ve Turizm Reklam Platformları",
+        subPages: platformLinks("otel").map((p) => ({ title: p.title, description: p.summary, href: p.href })),
         servicesPath: "/hizmetler",
         serviceDescription:
             "Oteller, resortlar, butik oteller, tur operatörleri ve seyahat acenteleri için SEO, Google Otel Reklamları, Google Ads, Meta reklamları ve rezervasyon ölçümleme hizmeti.",

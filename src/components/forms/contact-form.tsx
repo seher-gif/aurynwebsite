@@ -11,6 +11,7 @@ import type { Locale } from "@/lib/i18n/routes";
 import { PACKAGES_PATHS, PRICE_SUFFIX, formatPrice, getGroup, getPackage, packageInquiry, type ServicePackage } from "@/lib/packages";
 import { getTier, type Tier } from "@/lib/sector-tiers";
 import { topicTitle } from "@/lib/sector-nav";
+import { planInquiry } from "@/lib/channel-planner";
 
 const MESSAGES = {
     tr: {
@@ -115,6 +116,12 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
         if (!pkg) {
             // Sektör sayfalarından: fiyatsız paket (?paket=) ya da konu (?konu=). Bu sayfalar yalnızca Türkçe.
             if (locale !== "tr") return;
+            const plan = planInquiry(params.get("plan"));
+            if (plan) {
+                setValue("subject", plan.subject);
+                setValue("message", plan.message);
+                return;
+            }
             const tier = getTier(params.get("paket"));
             const topic = tier ? `${tier.name} (${tier.group})` : topicTitle(params.get("konu"));
             if (!topic) return;
@@ -140,6 +147,10 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
             });
 
             if (response.ok) {
+                // Talebi GA4'te say (kişisel veri gönderilmez)
+                (window as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
+                    lead_source: window.location.search.slice(1) || "iletisim",
+                });
                 setIsSuccess(true);
                 reset();
             } else {

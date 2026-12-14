@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { websiteSchema } from "@/lib/seo/schema";
 import { pageMetadata } from "@/lib/seo/site";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
-import { ReferencesSection } from "@/components/sections/references";
+import { ChannelPlanner } from "@/components/sections/channel-planner";
 import { SectorLinks } from "@/components/sections/sector-links";
 import type { Metadata } from "next";
 
@@ -173,7 +173,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <ReferencesSection locale="tr" />
+        <ChannelPlanner />
 
         {/* Our Story Section */}
         <div className="bg-gray-900/30 border-y border-white/5 py-24 sm:py-32 relative overflow-hidden">

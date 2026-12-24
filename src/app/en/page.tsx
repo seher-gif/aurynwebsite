@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { pageMetadata } from "@/lib/seo/site";
 import { SectorLinks } from "@/components/sections/sector-links";
+import { HomeContactCta, HomeProof, WhatsAppButton } from "@/components/sections/home-proof";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
@@ -59,16 +60,17 @@ export default function EnglishHome() {
                                     <Button size="lg" className="bg-gradient-to-r from-auryn-magenta to-auryn-purple hover:opacity-90 text-white border-0 h-12 px-8 text-base rounded-xl transition-transform hover:scale-105" asChild>
                                         <Link href="/en/seo-analysis">Start Free SEO Analysis</Link>
                                     </Button>
-                                    <Button size="lg" variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 h-12 px-8 text-base rounded-xl" asChild>
-                                        <Link href="/en/contact">
-                                            Work With Us <ArrowRight className="ml-2 h-4 w-4" />
-                                        </Link>
-                                    </Button>
+                                    <WhatsAppButton locale="en" />
                                 </div>
+                                <Link href="/en/contact" className="mt-6 inline-flex items-center text-sm font-semibold text-gray-300 hover:text-white">
+                                    Work With Us <ArrowRight className="ml-2 h-4 w-4" />
+                                </Link>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <HomeProof locale="en" />
 
                 {/* Services Section */}
                 <div className="mx-auto max-w-7xl px-6 lg:px-8 py-24 sm:py-32 relative">
@@ -153,6 +155,8 @@ export default function EnglishHome() {
                         </div>
                     </div>
                 </div>
+
+                <HomeContactCta locale="en" />
             </main>
             <Footer locale="en" />
         </div>

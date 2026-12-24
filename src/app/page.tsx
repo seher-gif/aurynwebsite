@@ -11,6 +11,7 @@ import { websiteSchema } from "@/lib/seo/schema";
 import { pageMetadata } from "@/lib/seo/site";
 import { ChannelPlanner } from "@/components/sections/channel-planner";
 import { SectorLinks } from "@/components/sections/sector-links";
+import { HomeContactCta, HomeProof, WhatsAppButton } from "@/components/sections/home-proof";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = pageMetadata({
@@ -85,16 +86,17 @@ export default async function Home() {
                   <Button size="lg" className="bg-gradient-to-r from-auryn-magenta to-auryn-purple hover:opacity-90 text-white border-0 h-12 px-8 text-base rounded-xl transition-transform hover:scale-105" asChild>
                     <Link href={heroData?.ctaPrimaryUrl || "/iletisim"}>{heroData?.ctaPrimaryLabel || "Hemen Başlayın"}</Link>
                   </Button>
-                  <Button size="lg" variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 h-12 px-8 text-base rounded-xl" asChild>
-                    <Link href={heroData?.ctaSecondaryUrl || "/hizmetler"}>
-                      {heroData?.ctaSecondaryLabel || "Hizmetlerimiz"} <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
+                  <WhatsAppButton locale="tr" />
                 </div>
+                <Link href={heroData?.ctaSecondaryUrl || "/hizmetler"} className="mt-6 inline-flex items-center text-sm font-semibold text-gray-300 hover:text-white">
+                  {heroData?.ctaSecondaryLabel || "Hizmetlerimiz"} <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
               </div>
             </div>
           </div>
         </div>
+
+        <HomeProof locale="tr" />
 
         {/* Services Section */}
         <div className="mx-auto max-w-7xl px-6 lg:px-8 py-24 sm:py-32 relative">
@@ -211,6 +213,8 @@ export default async function Home() {
             </div>
           </div>
         </div>
+
+        <HomeContactCta locale="tr" />
       </main >
       <Footer />
     </div >

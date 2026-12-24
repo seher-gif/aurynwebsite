@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 /** Tüm herkese açık sayfalarda görünür (layout.tsx); yönetim ve giriş ekranlarında gizlidir. */
 export function WhatsAppFloat() {
@@ -11,7 +12,7 @@ export function WhatsAppFloat() {
 
     return (
         <a
-            href="https://wa.me/905468777358"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full shadow-lg hover:scale-110 transition-all"

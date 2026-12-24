@@ -2,6 +2,15 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/site";
+
+export const metadata: Metadata = pageMetadata({
+    locale: "tr",
+    path: "/kariyer",
+    title: "Kariyer",
+    description: "Auryn Dijital ekibine katılmak ister misiniz? Açık pozisyonları görün, CV ve portfolyonuzu dijital pazarlama ekibimize gönderin.",
+});
 
 export default function KariyerPage() {
     return (

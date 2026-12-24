@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle, Building2, Cpu, Globe, BarChart3, Users2, Rocket } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/site";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, serviceSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = pageMetadata({
     locale: "tr",
@@ -16,6 +18,17 @@ export const metadata: Metadata = pageMetadata({
 export default function IstanbulPage() {
     return (
         <div className="bg-black min-h-screen">
+            <JsonLd data={breadcrumbSchema([
+                { name: "Anasayfa", path: "/" },
+                { name: "İstanbul Dijital Pazarlama Ajansı", path: "/istanbul-dijital-pazarlama-ajansi" },
+            ])} />
+            <JsonLd data={serviceSchema({
+                locale: "tr",
+                name: "İstanbul Dijital Pazarlama Ajansı",
+                description: "İstanbul'daki B2B, sanayi ve teknoloji firmaları için SEO, LinkedIn ve Google Ads hizmetleri.",
+                path: "/istanbul-dijital-pazarlama-ajansi",
+                serviceType: "Digital Marketing",
+            })} />
             <Header />
 
             {/* Hero */}
@@ -28,9 +41,9 @@ export default function IstanbulPage() {
                             <span className="text-auryn-magenta font-semibold">İstanbul & Türkiye Geneli</span>
                         </div>
                         <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
-                            B2B ve Kurumsal
+                            İstanbul Dijital Pazarlama Ajansı
                             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-auryn-magenta to-auryn-purple">
-                                Dijital Pazarlama Çözümleri
+                                B2B ve Kurumsal Çözümler
                             </span>
                         </h1>
                         <p className="text-xl text-gray-300 mb-8">
@@ -39,7 +52,7 @@ export default function IstanbulPage() {
                         <div className="flex flex-col sm:flex-row gap-4">
                             <Link href="/iletisim">
                                 <Button size="lg" className="bg-gradient-to-r from-auryn-magenta to-auryn-purple text-white">
-                                    Ücrets strateji Görüşmesi
+                                    Ücretsiz Strateji Görüşmesi
                                     <ArrowRight className="ml-2 h-5 w-5" />
                                 </Button>
                             </Link>

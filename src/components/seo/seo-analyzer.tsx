@@ -51,10 +51,10 @@ const PARTNERS = [
 
 const STRINGS = {
     tr: {
-        heroTitlePrefix: "Web Sitenizin SEO Puanını",
-        heroTitleHighlight: "Ücretsiz",
-        heroTitleSuffix: "Öğrenin",
-        heroSubtitle: "Google E-E-A-T standartlarına göre sitenizi analiz edin ve uzman önerileri alın.",
+        heroTitlePrefix: "",
+        heroTitleHighlight: "Ücretsiz SEO Analizi:",
+        heroTitleSuffix: "Web Sitenizin Puanını Öğrenin",
+        heroSubtitle: "Adresinizi girin; Google PageSpeed skorlarınızı ve temel SEO kontrollerinin sonucunu saniyeler içinde görün.",
         placeholder: "Web sitenizin adresini girin (örn: auryn.com)",
         analyzeButton: "Ücretsiz Analiz Et",
         analyzing: "Analiz Ediliyor...",
@@ -112,7 +112,7 @@ const STRINGS = {
     },
 };
 
-export function SeoAnalyzer({ locale = "tr" }: { locale?: Locale }) {
+export function SeoAnalyzer({ locale = "tr", children }: { locale?: Locale; children?: React.ReactNode }) {
     const t = STRINGS[locale];
     const [domain, setDomain] = useState("");
     const [email, setEmail] = useState("");
@@ -483,6 +483,8 @@ export function SeoAnalyzer({ locale = "tr" }: { locale?: Locale }) {
                     )}
                 </div>
             )}
+
+            {children}
         </main>
     );
 }

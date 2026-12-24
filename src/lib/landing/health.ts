@@ -120,14 +120,32 @@ export const HEALTH_CONTENT: LandingContent[] = [
                     ["Teknik temel", "Hız, mobil deneyim, indeksleme, yapılandırılmış veri."],
                 ],
             },
+            {
+                h2: "Hastanın araması hangi sayfaya gitmeli?",
+                text: "Yurt dışındaki hasta karar vermeden önce birkaç farklı türde arama yapar. Her arama türünü ayrı bir sayfa karşılamalıdır; hepsini tek bir tedaviler sayfasına toplamak hem hastayı hem Google'ı kararsız bırakır.",
+                cards: [
+                    ["Bilgi araması", "Tedavi nasıl yapılır, iyileşme ne kadar sürer? Bu sorulara kaynaklı ve hekim kontrolünden geçmiş rehber içerik cevap verir."],
+                    ["Tedavi ve şehir araması", "Tedaviyi Türkiye'de ya da belirli bir şehirde arayan hasta, süreci ve kliniği anlatan tedavi sayfasına gelmelidir."],
+                    ["Klinik ve hekim araması", "Karar aşamasındaki hasta hekim profili, iletişim yolu ve Google İşletme Profili'ndeki bilgilere bakar."],
+                    ["Seyahat ve süreç soruları", "Konaklama, transfer ve kontrol randevusu gibi pratik sorular ayrı ve kolay bulunan bir bölümde cevaplanır."],
+                ],
+            },
+        ],
+        steps: [
+            ["Pazar ve dil seçimi", "Tedavileriniz için hangi ülke ve dilde arama talebi olduğuna ve o dilde yanıt verebilecek ekibinize birlikte bakarız."],
+            ["Teknik ve içerik denetimi", "İndeksleme, hız, hreflang ve mevcut tedavi sayfalarını inceler, düzeltmeleri önem sırasına koyarız."],
+            ["Tedavi sayfalarının hazırlanması", "Sayfa planını ve metinleri hazırlarız; tıbbi bilgiyi hekiminiz onaylar."],
+            ["Ölçüm ve raporlama", "Ülke ve dile göre görünürlüğü, form, telefon ve WhatsApp başvurularını her ay raporlarız."],
         ],
         packages: { title: "SEO Paketleri", intro: "Aylık ücretlerdir. Dil ve tedavi sayısı kapsamı etkiler; görüşmede netleştiririz.", ids: ["seo-baslangic", "seo-profesyonel", "seo-kurumsal"] },
         faq: [
             ["Kaç dilde başlamalıyız?", "Talep ve ekip kapasitesine göre bir ya da iki pazarla başlamak, çok sayıda zayıf çeviriden daha iyi sonuç verir. Başvuruya o dilde yanıt verebilmeniz de gerekir."],
             ["Makine çevirisi kullanabilir miyiz?", "Kontrolsüz makine çevirisi sağlık içeriğinde risklidir. Çeviri insan tarafından kontrol edilmeli ve tıbbi doğruluk onaylanmalıdır."],
+            ["Sağlık turizmi SEO'su ne kadar sürede sonuç verir?", "Rekabete, dile ve sitenin geçmişine göre değişir. Teknik düzeltmelerin etkisi genellikle ilk aylarda görülür; rekabetli tedavi aramalarında kalıcı sonuç daha uzun sürer."],
+            ["SEO mu, reklam mı ile başlamalıyız?", "Reklam hızlı başvuru getirir ama bütçe durunca durur; SEO daha yavaş ilerler ama kalıcıdır. Bütçeniz uygunsa ikisini birlikte yürütüp SEO sonuç verdikçe reklam payını azaltmak dengeli bir yoldur."],
             ["Birinci sıra garantisi var mı?", "Hayır. Google sıralamasını kimse garanti edemez."],
         ],
-        related: [BLOG_SEO, BLOG_HREFLANG, ["E-E-A-T nedir, nasıl güçlendirilir?", "/blog/eeat-nedir-nasil-guclendirilir"]],
+        related: [BLOG_SEO, BLOG_HREFLANG, ["Genel SEO ajansı hizmetimiz", "/hizmetler/seo-optimizasyonu"], ["E-E-A-T nedir, nasıl güçlendirilir?", "/blog/eeat-nedir-nasil-guclendirilir"]],
     },
     {
         slug: "geo",

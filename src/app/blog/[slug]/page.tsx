@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BlogPostView } from "@/components/blog/blog-post-view";
 import { getPostBySlug } from "@/lib/blog/data";
+import { getRelatedLinks } from "@/lib/blog/related";
 import { pageMetadata } from "@/lib/seo/site";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
@@ -36,6 +37,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         notFound();
     }
 
+    const related = await getRelatedLinks(post.slug, post.category);
+
     return (
         <>
             <JsonLd
@@ -56,7 +59,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 { name: post.title, path: `/blog/${post.slug}` },
             ])} />
             <Header />
-            <BlogPostView post={post} locale="tr" />
+            <BlogPostView post={post} locale="tr" related={related} />
             <Footer />
         </>
     );

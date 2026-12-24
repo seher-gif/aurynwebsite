@@ -136,3 +136,35 @@
     transform: translateY(-4px);
   }
 }
+/* Blog, vaka ve yasal sayfaların metin gövdesi (.prose). Tailwind'in sıfırladığı başlık, liste ve link stillerini geri getirir. */
+@layer components {
+  .prose > :first-child { margin-top: 0; }
+  .prose p { margin: 1.25em 0; line-height: 1.75; }
+  .prose h2,
+  .prose h3,
+  .prose h4 { font-weight: 700; line-height: 1.35; }
+  .prose h2 { font-size: 1.5rem; margin: 2em 0 0.75em; }
+  .prose h3 { font-size: 1.25rem; margin: 1.75em 0 0.6em; }
+  .prose h4 { font-size: 1.1rem; margin: 1.5em 0 0.5em; }
+  .prose ul { list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose ul,
+  .prose ol { margin: 1.25em 0; padding-left: 1.5em; }
+  .prose li { margin: 0.5em 0; line-height: 1.7; }
+  .prose li > p { margin: 0; }
+  .prose li::marker { color: #e51e51; }
+  .prose a { color: #e51e51; text-decoration: underline; text-underline-offset: 3px; }
+  .prose a:hover { color: #9089fc; }
+  .prose blockquote { margin: 1.5em 0; padding-left: 1em; border-left: 3px solid #e51e51; font-style: italic; }
+  .prose code { font-size: 0.9em; }
+  .prose pre { margin: 1.5em 0; padding: 1em; overflow-x: auto; border-radius: 0.75rem; background: #111827; color: #e5e7eb; }
+  .prose img { margin: 2em 0; border-radius: 0.75rem; max-width: 100%; height: auto; }
+  .prose table { display: block; overflow-x: auto; margin: 1.5em 0; border-collapse: collapse; font-size: 0.95em; }
+  .prose th,
+  .prose td { padding: 0.6em 0.9em; border: 1px solid rgb(128 128 128 / 0.35); text-align: left; vertical-align: top; }
+  .prose-invert h2,
+  .prose-invert h3,
+  .prose-invert h4,
+  .prose-invert strong,
+  .prose-invert th { color: #fff; }
+}

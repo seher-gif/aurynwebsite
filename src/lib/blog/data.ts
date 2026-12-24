@@ -35,7 +35,8 @@ function localize(post: PostWithAuthor, locale: Locale): LocalizedPost {
         metaDesc: isEn ? post.metaDescEn : post.metaDesc,
         createdAt: post.createdAt,
         updatedAt: post.updatedAt,
-        authorName: post.author.name || "Auryn Dijital",
+        // Yönetici hesabının adı ("Admin User") ziyaretçiye ve arama motoruna gösterilmez.
+        authorName: !post.author.name || post.author.name === "Admin User" ? "Auryn Dijital" : post.author.name,
         otherLocaleSlug: isEn ? post.slug : post.slugEn,
     };
 }

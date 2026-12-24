@@ -1,5 +1,14 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/site";
+
+export const metadata: Metadata = pageMetadata({
+    locale: "tr",
+    path: "/gizlilik-politikasi",
+    title: "Gizlilik Politikası",
+    description: "Auryn Dijital web sitesinde hangi verilerin toplandığını, nasıl kullanıldığını ve nasıl korunduğunu açıklayan gizlilik politikası.",
+});
 
 export default function GizlilikPolitikasiPage() {
     return (

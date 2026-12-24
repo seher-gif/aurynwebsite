@@ -6,17 +6,30 @@ import Image from "next/image";
 import { ArrowRight, CheckCircle, MapPin, Award, Sparkles, TrendingUp } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/site";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, serviceSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = pageMetadata({
     locale: "tr",
     path: "/antalya-dijital-pazarlama-ajansi",
     title: "Antalya Dijital Pazarlama Ajansı | SEO, Google Ads & Sosyal Medya",
-    description: "Antalya'nın önde gelen dijital pazarlama ajansı. Turizm odaklı SEO, performans reklamcılığı ve sosyal medya yönetimi hizmetleriyle markanızı büyütüyoruz.",
+    description: "Antalya merkezli dijital pazarlama ajansı. Turizm odaklı SEO, performans reklamcılığı ve sosyal medya yönetimi hizmetleriyle markanızı büyütüyoruz.",
 });
 
 export default function AntalyaPage() {
     return (
         <div className="bg-black min-h-screen">
+            <JsonLd data={breadcrumbSchema([
+                { name: "Anasayfa", path: "/" },
+                { name: "Antalya Dijital Pazarlama Ajansı", path: "/antalya-dijital-pazarlama-ajansi" },
+            ])} />
+            <JsonLd data={serviceSchema({
+                locale: "tr",
+                name: "Antalya Dijital Pazarlama Ajansı",
+                description: "Antalya'daki işletmeler için turizm odaklı SEO, reklam yönetimi ve sosyal medya hizmetleri.",
+                path: "/antalya-dijital-pazarlama-ajansi",
+                serviceType: "Digital Marketing",
+            })} />
             <Header />
 
             {/* Hero */}
@@ -30,9 +43,9 @@ export default function AntalyaPage() {
                                 <span className="text-auryn-magenta font-semibold">Antalya Merkezli</span>
                             </div>
                             <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
-                                Antalya'nın
+                                Antalya Dijital Pazarlama Ajansı
                                 <span className="block text-transparent bg-clip-text bg-gradient-to-r from-auryn-magenta to-auryn-purple">
-                                    Önde Gelen Dijital Ajansı
+                                    SEO, Reklam ve Sosyal Medya
                                 </span>
                             </h1>
                             <p className="text-xl text-gray-300 mb-8">
@@ -163,7 +176,7 @@ export default function AntalyaPage() {
                                     "Google Ads ve YouTube reklamları",
                                     "Lead generation optimizasyonu"
                                 ],
-                                link: "/iletisim"
+                                link: "/hizmetler/saglik-turizmi-dijital-pazarlama"
                             }
                         ].map((service, idx) => (
                             <div key={idx} className="bg-gradient-to-br from-gray-900 to-gray-800 p-8 rounded-2xl border border-gray-700">

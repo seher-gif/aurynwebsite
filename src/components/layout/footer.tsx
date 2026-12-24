@@ -49,6 +49,9 @@ const NAV: Record<Locale, {
             { name: "Hakkımızda", href: "/hakkimizda" },
             { name: "Blog", href: "/blog" },
             { name: "Kariyer", href: "/kariyer" },
+            { name: "Dijital Strateji Danışmanlığı", href: "/dijital-strateji-buyume-danismanligi" },
+            { name: "Antalya Dijital Pazarlama Ajansı", href: "/antalya-dijital-pazarlama-ajansi" },
+            { name: "İstanbul Dijital Pazarlama Ajansı", href: "/istanbul-dijital-pazarlama-ajansi" },
             { name: "İletişim", href: "/iletisim" },
         ],
         legal: [

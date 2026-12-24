@@ -1,5 +1,14 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/site";
+
+export const metadata: Metadata = pageMetadata({
+    locale: "tr",
+    path: "/kvkk-aydinlatma-metni",
+    title: "KVKK Aydınlatma Metni",
+    description: "6698 sayılı KVKK kapsamında Auryn Dijital aydınlatma metni: kişisel verilerin işlenme amacı, aktarılması ve haklarınız.",
+});
 
 export default function KvkkPage() {
     return (

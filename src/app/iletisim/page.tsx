@@ -31,9 +31,9 @@ export default function IletisimPage() {
                     </div>
 
                     <div className="mx-auto max-w-2xl text-center relative z-10">
-                        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl font-heading">
+                        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl font-heading">
                             İletişime <span className="text-transparent bg-clip-text bg-gradient-to-r from-auryn-magenta to-auryn-purple">Geçin</span>
-                        </h2>
+                        </h1>
                         <p className="mt-2 text-lg leading-8 text-gray-400">
                             Projeleriniz için teklif almak veya tanışmak için bize yazın.
                         </p>

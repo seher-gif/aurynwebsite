@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { LocalizedPost } from "@/lib/blog/data";
+import type { RelatedLink } from "@/lib/blog/related";
 import type { Locale } from "@/lib/i18n/routes";
 import { sanitizeRichText } from "@/lib/security/sanitize-html";
 
@@ -20,7 +21,30 @@ const STRINGS = {
 
 const DEFAULT_COVER = "/blog-covers/default.svg";
 
-export function BlogPostView({ post, locale }: { post: LocalizedPost; locale: Locale }) {
+function LinkList({ title, links }: { title: string; links: RelatedLink[] }) {
+    if (links.length === 0) return null;
+    return (
+        <div>
+            <h2 className="text-xl font-bold text-white mb-4 font-heading">{title}</h2>
+            <ul className="space-y-3">
+                {links.map((link) => (
+                    <li key={link.href}>
+                        <Link href={link.href} className="inline-flex items-start text-gray-300 hover:text-auryn-magenta transition-colors">
+                            <ArrowRight className="mr-2 mt-1.5 h-4 w-4 flex-shrink-0 text-auryn-magenta" aria-hidden="true" />
+                            {link.label}
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+export function BlogPostView({ post, locale, related }: {
+    post: LocalizedPost;
+    locale: Locale;
+    related?: { services: RelatedLink[]; posts: RelatedLink[] };
+}) {
     const t = STRINGS[locale];
 
     return (
@@ -58,6 +82,13 @@ export function BlogPostView({ post, locale }: { post: LocalizedPost; locale: Lo
                             className="mt-10 max-w-2xl prose prose-lg prose-invert prose-headings:font-heading prose-headings:text-white prose-p:text-gray-300 prose-a:text-auryn-magenta hover:prose-a:text-auryn-purple"
                             dangerouslySetInnerHTML={{ __html: sanitizeRichText(post.content) }}
                         />
+
+                        {related && (
+                            <div className="mt-16 max-w-2xl space-y-10 border-t border-white/10 pt-10">
+                                <LinkList title="Bu konuda nasıl yardımcı oluyoruz?" links={related.services} />
+                                <LinkList title="İlgili yazılar" links={related.posts} />
+                            </div>
+                        )}
                     </div>
                 </div>
             </main>

@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/site";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, serviceSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = pageMetadata({
     locale: "tr",
@@ -20,6 +22,17 @@ export const metadata: Metadata = pageMetadata({
 export default function StrategicConsultingPage() {
     return (
         <div className="bg-black min-h-screen">
+            <JsonLd data={breadcrumbSchema([
+                { name: "Anasayfa", path: "/" },
+                { name: "Dijital Strateji ve Büyüme Danışmanlığı", path: "/dijital-strateji-buyume-danismanligi" },
+            ])} />
+            <JsonLd data={serviceSchema({
+                locale: "tr",
+                name: "Dijital Strateji ve Büyüme Danışmanlığı",
+                description: "Veri odaklı dijital strateji danışmanlığı ve büyüme pazarlaması hizmetleri.",
+                path: "/dijital-strateji-buyume-danismanligi",
+                serviceType: "Digital Strategy Consulting",
+            })} />
             <Header />
 
             {/* Hero Section */}

@@ -1,5 +1,14 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/site";
+
+export const metadata: Metadata = pageMetadata({
+    locale: "tr",
+    path: "/kullanim-kosullari",
+    title: "Kullanım Koşulları",
+    description: "Auryn Dijital web sitesinin kullanım koşulları: hizmetlerin kullanımı, fikri mülkiyet, sorumluluk reddi ve değişiklikler.",
+});
 
 export default function KullanimKosullariPage() {
     return (

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, TrendingUp, BarChart3, Target, Zap, ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/site";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = pageMetadata({
     locale: "tr",
@@ -13,9 +15,40 @@ export const metadata: Metadata = pageMetadata({
     description: "Google Ads, Meta ve LinkedIn reklamlarınızda maksimum ROAS hedefliyoruz. Turizm ve B2B sanayi reklamcılığında uzman, ölçülebilir performans yönetimi.",
 });
 
+const FAQ = [
+    {
+        question: "Performans pazarlama nedir?",
+        answer: "Performans pazarlama, reklam bütçenizin her kuruşunun ölçülebilir sonuçlara (satış, lead, rezervasyon) dönüştüğü dijital pazarlama yaklaşımıdır. 'Ne kadar harcadık, ne kazandık?' sorusuna net cevap veren, data-driven bir modeldir."
+    },
+    {
+        question: "Google Ads bütçesi ne kadar olmalı?",
+        answer: "Minimum bütçe zorunluluğu yoktur, ancak rekabetçi olabilmek için sektörünüze ve CPC oranlarına göre ideal bir başlangıç seviyesi belirlenmelidir. Biz, hedeflerinize uygun en optimum bütçeyi planlar ve öneririz."
+    },
+    {
+        question: "ROAS nedir ve neden önemlidir?",
+        answer: "ROAS (Return on Ad Spend), reklam harcamasının getirisidir. Örneğin 4x ROAS, harcadığınız her 1 TL için 4 TL gelir elde ettiğiniz anlamına gelir. Performans pazarlamada en kritik KPI'dır."
+    },
+    {
+        question: "Hangi platformlarda reklam vermeliyim?",
+        answer: "Hedef kitlenize ve sektörünüze bağlıdır. E-ticaret ve turizm için Meta Ads, B2B için LinkedIn Ads, satın alma niyeti yüksek aramalar için Google Ads en etkilidir. Çoğu durumda multichannel (çok kanallı) strateji en iyi sonucu verir."
+    }
+];
+
 export default function PerformansPazarlamaPage() {
     return (
         <div className="bg-black min-h-screen">
+            <JsonLd data={breadcrumbSchema([
+                { name: "Anasayfa", path: "/" },
+                { name: "Performans Pazarlama ve Reklam Yönetimi", path: "/performans-pazarlama-reklam-yonetimi" },
+            ])} />
+            <JsonLd data={serviceSchema({
+                locale: "tr",
+                name: "Performans Pazarlama ve Reklam Yönetimi",
+                description: "Google Ads, Meta ve LinkedIn reklamlarında ölçülebilir performans yönetimi.",
+                path: "/performans-pazarlama-reklam-yonetimi",
+                serviceType: "Performance Marketing",
+            })} />
+            <JsonLd data={faqSchema(FAQ)} />
             <Header />
 
             {/* Hero */}
@@ -118,24 +151,7 @@ export default function PerformansPazarlamaPage() {
                     </div>
 
                     <div className="space-y-4">
-                        {[
-                            {
-                                question: "Performans pazarlama nedir?",
-                                answer: "Performans pazarlama, reklam bütçenizin her kuruşunun ölçülebilir sonuçlara (satış, lead, rezervasyon) dönüştüğü dijital pazarlama yaklaşımıdır. 'Ne kadar harcadık, ne kazandık?' sorusuna net cevap veren, data-driven bir modeldir."
-                            },
-                            {
-                                question: "Google Ads bütçesi ne kadar olmalı?",
-                                answer: "Minimum bütçe zorunluluğu yoktur, ancak rekabetçi olabilmek için sektörünüze ve CPC oranlarına göre ideal bir başlangıç seviyesi belirlenmelidir. Biz, hedeflerinize uygun en optimum bütçeyi planlar ve öneririz."
-                            },
-                            {
-                                question: "ROAS nedir ve neden önemlidir?",
-                                answer: "ROAS (Return on Ad Spend), reklam harcamasının getirisidir. Örneğin 4x ROAS, harcadığınız her 1 TL için 4 TL gelir elde ettiğiniz anlamına gelir. Performans pazarlamada en kritik KPI'dır."
-                            },
-                            {
-                                question: "Hangi platformlarda reklam vermeliyim?",
-                                answer: "Hedef kitlenize ve sektörünüze bağlıdır. E-ticaret ve turizm için Meta Ads, B2B için LinkedIn Ads, satın alma niyeti yüksek aramalar için Google Ads en etkilidir. Çoğu durumda multichannel (çok kanallı) strateji en iyi sonucu verir."
-                            }
-                        ].map((faq, idx) => (
+                        {FAQ.map((faq, idx) => (
                             <details key={idx} className="group bg-gray-800/50 rounded-xl border border-gray-700 overflow-hidden">
                                 <summary className="flex items-center justify-between p-6 cursor-pointer text-white font-semibold hover:bg-gray-800/70 transition-colors">
                                     <span>{faq.question}</span>
@@ -154,7 +170,7 @@ export default function PerformansPazarlamaPage() {
             <section className="py-20 bg-gradient-to-r from-auryn-magenta to-auryn-purple">
                 <div className="max-w-4xl mx-auto px-6 text-center">
                     <h2 className="text-4xl font-bold text-white mb-6">
-                        Reklam Per formansınızı Ücretsiz Analiz Edelim
+                        Reklam Performansınızı Ücretsiz Analiz Edelim
                     </h2>
                     <p className="text-xl text-white/90 mb-8">
                         Mevcut Google Ads hesabınızın verimliliğini ölçmek veya sıfırdan profesyonel bir başlangıç yapmak için bizimle iletişime geçin

@@ -6,7 +6,10 @@ import { ArrowRight, TrendingUp, Target, Shield, BarChart, CheckCircle, ChevronD
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/site";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbSchema, serviceSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo/schema";
+import { PACKAGES, formatPrice } from "@/lib/packages";
+import { PackageCards, pricedCards } from "@/components/pages/package-cards";
+import { CaseHighlight, WhatsAppButton } from "@/components/sections/home-proof";
 
 export const metadata: Metadata = pageMetadata({
     locale: "tr",
@@ -14,6 +17,40 @@ export const metadata: Metadata = pageMetadata({
     title: "Google Ads Yönetimi ve Performans Pazarlama Danışmanlığı",
     description: "Google Ads, Meta ve LinkedIn reklamlarınızda veri odaklı yönetim. Bütçe optimizasyonu, negatif anahtar kelime yönetimi ve dönüşüm odaklı stratejilerle ROI artışı sağlayın.",
 });
+
+const PACKAGE_IDS = ["performans-tek-platform", "performans-iki-platform", "performans-cok-platform"];
+const STARTING_PRICE = formatPrice(Math.min(...PACKAGES.filter((p) => PACKAGE_IDS.includes(p.id)).map((p) => p.price)), "tr");
+
+const FAQ = [
+    {
+        question: "Google Ads yönetim ücreti ne kadar?",
+        answer: `Yönetim ücretimiz aylık ${STARTING_PRICE} + KDV'den başlar. Bu ücret kampanya kurulumunu, dönüşüm takibini, düzenli optimizasyonu ve aylık raporu kapsar. Reklam bütçesi dahil değildir; onu doğrudan Google'a ödersiniz.`
+    },
+    {
+        question: "Google Ads (AdWords) bütçesi ne kadar olmalı?",
+        answer: "Google Ads'te minimum bir bütçe zorunluluğu yoktur; bütçenizi siz belirlersiniz. Ancak rekabetçi olabilmek ve anlamlı sonuçlar alabilmek için sektörünüze ve Tıklama Başına Maliyet (CPC) oranlarına göre ideal bir giriş seviyesi belirlenmelidir. Biz, hedeflerinize uygun en optimum bütçeyi planlar ve öneririz."
+    },
+    {
+        question: "Google Ads mi SEO mu? Hangisine yatırım yapmalıyım?",
+        answer: "Bu iki kanal birbirinin alternatifi değil, tamamlayıcısıdır. Google Ads, kampanyayı başlattığınız an trafiğin gelmesini sağlar; hızlı sonuç ve nakit akışı yaratır. SEO ise uzun vadeli, kalıcı bir yatırımdır ve zamanla reklam maliyetlerinizi düşürür. En sağlıklı büyüme stratejisi, kısa vadede Ads ile başlayıp paralelinde SEO ile otorite inşa etmektir."
+    },
+    {
+        question: "B2B ve Sanayi firmaları için Google Ads işe yarar mı?",
+        answer: "Kesinlikle. B2B satın almacıları, mühendisler ve genel müdürler de tedarikçi araştırmalarını Google üzerinden yapmaktadır. B2B stratejimiz, doğrudan e-ticaret satışı yerine 'teklif formu doldurma', 'katalog indirme' veya 'WhatsApp iletişimi' gibi nitelikli lead (potansiyel müşteri) toplama üzerine kuruludur."
+    },
+    {
+        question: "Reklamlarım ne zaman yayınlanmaya başlar?",
+        answer: "Kampanya kurgusu, anahtar kelime seçimi ve reklam metinleri hazırlandıktan sonra Google'ın onayına sunulur. Genellikle 24 saat içinde onaylanır ve reklamlarınız belirlediğimiz hedef kitleye gösterilmeye başlar."
+    },
+    {
+        question: "Rakiplerimin reklamlarıma tıklamasını engelleyebilir misiniz?",
+        answer: "Tamamen engellemek teknik olarak imkansız olsa da, Google'ın gelişmiş algoritmaları 'geçersiz tıklamaları' (invalid clicks) tespit edip bütçenizden düşer. Ayrıca biz de IP engelleme ve davranış analizi ile şüpheli trafiği filtreleyerek bütçenizi koruruz."
+    },
+    {
+        question: "Sadece Antalya için mi hizmet veriyorsunuz?",
+        answer: "Merkezimiz Antalya'da olsa da, AURYN Dijital olarak dijital dünyanın sınırları yoktur. İstanbul, İzmir, Ankara gibi büyük şehirlerdeki firmalara ve yurt dışına (Avrupa, ABD, Orta Doğu) ihracat yapan markalara global reklam yönetimi hizmeti veriyoruz."
+    }
+];
 
 export default function GoogleAdsPage() {
     return (
@@ -30,6 +67,7 @@ export default function GoogleAdsPage() {
                 path: "/hizmetler/google-ads-yonetimi",
                 serviceType: "Paid Search Advertising",
             })} />
+            <JsonLd data={faqSchema(FAQ)} />
             <Header />
 
             {/* Hero */}
@@ -43,18 +81,32 @@ export default function GoogleAdsPage() {
                         </span>
                     </h1>
                     <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
-                        Dijital reklamcılıkta başarı, harcanan bütçenin büyüklüğüyle değil, o bütçenin ne kadar verimli yönetildiğiyle ölçülür. AURYN Dijital olarak sunduğumuz Google Ads Danışmanlığı, reklam harcamalarınızı optimize ederek ROI'nizi maksimize eder.
+                        Kampanya kurulumu, dönüşüm takibi, düzenli optimizasyon ve aylık rapor tek pakette. Önce hesabınızı ücretsiz inceleyelim, sonra karar verin.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link href="/iletisim">
-                            <Button size="lg" className="bg-gradient-to-r from-auryn-magenta to-auryn-purple text-white">
+                        <Button size="lg" className="h-12 px-8 text-base rounded-xl bg-gradient-to-r from-auryn-magenta to-auryn-purple text-white" asChild>
+                            <Link href="/iletisim#form">
                                 Ücretsiz Hesap Analizi
                                 <ArrowRight className="ml-2 h-5 w-5" />
-                            </Button>
-                        </Link>
+                            </Link>
+                        </Button>
+                        <WhatsAppButton locale="tr" />
                     </div>
+                    <p className="mt-6 text-sm text-gray-300">
+                        Yönetim ücreti aylık <strong className="text-white">{STARTING_PRICE} + KDV</strong>&apos;den başlar. Reklam bütçeniz doğrudan Google&apos;a ödenir.
+                    </p>
                 </div>
             </section>
+
+            <div className="pt-12">
+                <CaseHighlight locale="tr" />
+            </div>
+
+            <PackageCards
+                title="Google Ads Yönetim Fiyatları"
+                intro="Aylık yönetim ücretleridir; reklam bütçesi dahil değildir ve doğrudan reklam platformuna ödenir."
+                cards={pricedCards(PACKAGE_IDS)}
+            />
 
             {/* What We Offer */}
             <section className="py-20 bg-gradient-to-b from-gray-900 to-black">
@@ -155,7 +207,7 @@ export default function GoogleAdsPage() {
                         {[
                             {
                                 title: "Bütçe Verimliliği",
-                                description: "Alakasız tıklamalar engellenerek bütçeniz sadece potansiyel müşterilere harcanır. Negatif kelime stratejileriyle israf önlenir."
+                                description: "Alakasız aramaları negatif kelimelerle eleyerek bütçenizi hizmetinizi gerçekten arayan kişilere yönlendiririz."
                             },
                             {
                                 title: "Düşük Tıklama Maliyeti",
@@ -163,7 +215,7 @@ export default function GoogleAdsPage() {
                             },
                             {
                                 title: "Şeffaf Raporlama",
-                                description: "Google Looker Studio üzerinden anlık ve şeffaf raporlarla performansınızı 7/24 takip edebilirsiniz."
+                                description: "Her ay neyin işe yaradığını ve bütçenin nereye gittiğini raporluyoruz. 3+ Platform paketinde canlı Looker Studio paneli de var."
                             }
                         ].map((benefit, idx) => (
                             <div key={idx} className="bg-gradient-to-br from-gray-900 to-gray-800 p-8 rounded-2xl border border-gray-700">
@@ -188,32 +240,7 @@ export default function GoogleAdsPage() {
                     </div>
 
                     <div className="space-y-4">
-                        {[
-                            {
-                                question: "Google Ads (AdWords) bütçesi ne kadar olmalı?",
-                                answer: "Google Ads'te minimum bir bütçe zorunluluğu yoktur; bütçenizi siz belirlersiniz. Ancak rekabetçi olabilmek ve anlamlı sonuçlar alabilmek için sektörünüze ve Tıklama Başına Maliyet (CPC) oranlarına göre ideal bir giriş seviyesi belirlenmelidir. Biz, hedeflerinize uygun en optimum bütçeyi planlar ve öneririz."
-                            },
-                            {
-                                question: "Google Ads mi SEO mu? Hangisine yatırım yapmalıyım?",
-                                answer: "Bu iki kanal birbirinin alternatifi değil, tamamlayıcısıdır. Google Ads, kampanyayı başlattığınız an trafiğin gelmesini sağlar; hızlı sonuç ve nakit akışı yaratır. SEO ise uzun vadeli, kalıcı bir yatırımdır ve zamanla reklam maliyetlerinizi düşürür. En sağlıklı büyüme stratejisi, kısa vadede Ads ile başlayıp paralelinde SEO ile otorite inşa etmektir."
-                            },
-                            {
-                                question: "B2B ve Sanayi firmaları için Google Ads işe yarar mı?",
-                                answer: "Kesinlikle. B2B satın almacıları, mühendisler ve genel müdürler de tedarikçi araştırmalarını Google üzerinden yapmaktadır. B2B stratejimiz, doğrudan e-ticaret satışı yerine 'teklif formu doldurma', 'katalog indirme' veya 'WhatsApp iletişimi' gibi nitelikli lead (potansiyel müşteri) toplama üzerine kuruludur."
-                            },
-                            {
-                                question: "Reklamlarım ne zaman yayınlanmaya başlar?",
-                                answer: "Kampanya kurgusu, anahtar kelime seçimi ve reklam metinleri hazırlandıktan sonra Google'ın onayına sunulur. Genellikle 24 saat içinde onaylanır ve reklamlarınız belirlediğimiz hedef kitleye gösterilmeye başlar."
-                            },
-                            {
-                                question: "Rakiplerimin reklamlarıma tıklamasını engelleyebilir misiniz?",
-                                answer: "Tamamen engellemek teknik olarak imkansız olsa da, Google'ın gelişmiş algoritmaları 'geçersiz tıklamaları' (invalid clicks) tespit edip bütçenizden düşer. Ayrıca biz de IP engelleme ve davranış analizi ile şüpheli trafiği filtreleyerek bütçenizi koruruz."
-                            },
-                            {
-                                question: "Sadece Antalya için mi hizmet veriyorsunuz?",
-                                answer: "Merkezimiz Antalya'da olsa da, AURYN Dijital olarak dijital dünyanın sınırları yoktur. İstanbul, İzmir, Ankara gibi büyük şehirlerdeki firmalara ve yurt dışına (Avrupa, ABD, Orta Doğu) ihracat yapan markalara global reklam yönetimi hizmeti veriyoruz."
-                            }
-                        ].map((faq, idx) => (
+                        {FAQ.map((faq, idx) => (
                             <details key={idx} className="group bg-gray-800/50 rounded-xl border border-gray-700 overflow-hidden">
                                 <summary className="flex items-center justify-between p-6 cursor-pointer text-white font-semibold hover:bg-gray-800/70 transition-colors">
                                     <span>{faq.question}</span>
@@ -235,9 +262,9 @@ export default function GoogleAdsPage() {
                         Reklam Bütçenizi En Verimli Şekilde Yönetin
                     </h2>
                     <p className="text-xl text-white/90 mb-8">
-                        Dijital pazarlama bir varsayım oyunu değildir. Doğru matematik, doğru strateji ve profesyonel yönetimle reklam yatırımınızın karşılığını fazlasıyla almanız mümkündür.
+                        Dijital pazarlama bir varsayım oyunu değildir. Hesabınızı inceleyelim, bütçenizin nereye gittiğini ve neyin düzeltilebileceğini birlikte görelim.
                     </p>
-                    <Link href="/iletisim">
+                    <Link href="/iletisim#form">
                         <Button size="lg" className="bg-white text-auryn-magenta hover:bg-gray-100">
                             Ücretsiz Hesap Analizi İsteyin
                             <ArrowRight className="ml-2 h-5 w-5" />

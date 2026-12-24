@@ -72,37 +72,44 @@ export function WhatsAppButton({ locale, className = "" }: { locale: Locale; cla
     );
 }
 
-export function HomeProof({ locale }: { locale: Locale }) {
+/** Lys Polychem vaka özeti; ana sayfada ve Google Ads hizmet sayfasında kullanılır. */
+export function CaseHighlight({ locale }: { locale: Locale }) {
     const c = CASE[locale];
+    return (
+        <section aria-labelledby="case-heading" className="mx-auto max-w-7xl px-6 lg:px-8 pb-12">
+            <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-auryn-magenta/10 via-gray-900/40 to-auryn-purple/10 p-6 sm:p-10">
+                <p className="text-base font-semibold text-auryn-magenta">{c.eyebrow}</p>
+                <h2 id="case-heading" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                    {c.title}{" "}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-auryn-magenta to-auryn-purple">{c.highlight}</span>
+                </h2>
+                <p className="mt-4 max-w-3xl text-gray-300">{c.text}</p>
+                <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                    {c.stats.map(([value, label, sub]) => (
+                        <div key={label} className="flex flex-col rounded-2xl border border-white/10 bg-black/40 p-5">
+                            <dt className="order-2 mt-2 text-sm font-semibold text-white">{label}</dt>
+                            <dd className="order-1 text-2xl font-bold text-auryn-magenta sm:text-3xl">{value}</dd>
+                            <dd className="order-3 mt-1 text-xs text-gray-400">{sub}</dd>
+                        </div>
+                    ))}
+                </dl>
+                <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                    <Link href={c.href} className="inline-flex flex-shrink-0 items-center font-semibold text-white hover:text-auryn-magenta transition-colors">
+                        {c.cta}
+                        <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <p className="max-w-xl text-xs text-gray-400">{c.note}</p>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+export function HomeProof({ locale }: { locale: Locale }) {
     return (
         <>
             <ReferencesSection locale={locale} />
-            <section aria-labelledby="case-heading" className="mx-auto max-w-7xl px-6 lg:px-8 pb-12">
-                <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-auryn-magenta/10 via-gray-900/40 to-auryn-purple/10 p-6 sm:p-10">
-                    <p className="text-base font-semibold text-auryn-magenta">{c.eyebrow}</p>
-                    <h2 id="case-heading" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                        {c.title}{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-auryn-magenta to-auryn-purple">{c.highlight}</span>
-                    </h2>
-                    <p className="mt-4 max-w-3xl text-gray-300">{c.text}</p>
-                    <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-                        {c.stats.map(([value, label, sub]) => (
-                            <div key={label} className="flex flex-col rounded-2xl border border-white/10 bg-black/40 p-5">
-                                <dt className="order-2 mt-2 text-sm font-semibold text-white">{label}</dt>
-                                <dd className="order-1 text-2xl font-bold text-auryn-magenta sm:text-3xl">{value}</dd>
-                                <dd className="order-3 mt-1 text-xs text-gray-400">{sub}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                    <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                        <Link href={c.href} className="inline-flex flex-shrink-0 items-center font-semibold text-white hover:text-auryn-magenta transition-colors">
-                            {c.cta}
-                            <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                        </Link>
-                        <p className="max-w-xl text-xs text-gray-400">{c.note}</p>
-                    </div>
-                </div>
-            </section>
+            <CaseHighlight locale={locale} />
         </>
     );
 }

@@ -18,17 +18,15 @@ const MESSAGES = {
     tr: {
         name: "İsim en az 2 karakter olmalıdır.",
         email: "Geçerli bir e-posta adresi giriniz.",
-        phone: "Geçerli bir telefon numarası giriniz.",
-        subject: "Konu en az 5 karakter olmalıdır.",
-        message: "Mesaj en az 10 karakter olmalıdır.",
+        phone: "Size ulaşabilmemiz için telefonunuzu alan koduyla yazın.",
+        message: "Kısaca ne istediğinizi yazın.",
         consent: "Devam etmek için KVKK Aydınlatma Metni'ni onaylamalısınız.",
     },
     en: {
         name: "Name must be at least 2 characters.",
         email: "Please enter a valid email address.",
-        phone: "Please enter a valid phone number.",
-        subject: "Subject must be at least 5 characters.",
-        message: "Message must be at least 10 characters.",
+        phone: "Please enter your phone number with the area code so we can reach you.",
+        message: "Please tell us briefly what you need.",
         consent: "You must accept the Privacy Notice to continue.",
     },
 };
@@ -36,12 +34,13 @@ const MESSAGES = {
 function buildSchema(locale: Locale) {
     const m = MESSAGES[locale];
     return z.object({
-        name: z.string().min(2, m.name),
-        email: z.string().email(m.email),
-        phone: z.string().min(10, m.phone),
+        name: z.string().trim().min(2, m.name),
+        email: z.string().trim().email(m.email),
+        phone: z.string().trim().min(10, m.phone),
         company: z.string().optional(),
-        subject: z.string().min(5, m.subject),
-        message: z.string().min(10, m.message),
+        subject: z.string().optional(),
+        // Alt sınır api/contact/route.ts ile aynı kalmalı
+        message: z.string().trim().min(2, m.message),
         kvkkConsent: z.literal(true, { message: m.consent }),
         // Honeypot field - hidden from users, filled in only by bots.
         website: z.string().max(0).optional(),
@@ -52,12 +51,14 @@ type FormData = z.infer<ReturnType<typeof buildSchema>>;
 
 const STRINGS = {
     tr: {
-        labels: { name: "Ad Soyad", email: "E-posta", phone: "Telefon", company: "Şirket (Opsiyonel)", subject: "Konu", message: "Mesajınız" },
+        labels: { name: "Ad Soyad", email: "E-posta", phone: "Telefon", company: "Şirket (Opsiyonel)", subject: "Konu (Opsiyonel)", message: "Mesajınız" },
         placeholders: { name: "Adınız Soyadınız", email: "ornek@sirket.com", phone: "05XX XXX XX XX", company: "Şirket Adı", subject: "Mesajınızın konusu", message: "Bize iletmek istediğiniz mesaj..." },
         consentPrefix: "",
         consentLinkLabel: "KVKK Aydınlatma Metni",
         consentSuffix: "'ni okudum ve kişisel verilerimin işlenmesini kabul ediyorum.",
         consentHref: "/kvkk-aydinlatma-metni",
+        fixErrors: "Mesajınız henüz gönderilmedi. Şu alanları kontrol edin:",
+        consentShort: "KVKK onayı",
         submitting: "Gönderiliyor...",
         submit: "Gönder",
         successTitle: "Mesajınız Gönderildi!",
@@ -72,12 +73,14 @@ const STRINGS = {
         packageSuccessBody: "Ekibimiz en kısa sürede sizinle doğrudan iletişime geçecek.",
     },
     en: {
-        labels: { name: "Full Name", email: "Email", phone: "Phone", company: "Company (Optional)", subject: "Subject", message: "Your Message" },
+        labels: { name: "Full Name", email: "Email", phone: "Phone", company: "Company (Optional)", subject: "Subject (Optional)", message: "Your Message" },
         placeholders: { name: "Your full name", email: "you@company.com", phone: "+1 234 567 8900", company: "Company name", subject: "What is this about?", message: "Tell us what you need..." },
         consentPrefix: "I have read the ",
         consentLinkLabel: "Privacy Notice (KVKK)",
         consentSuffix: " and consent to the processing of my personal data.",
         consentHref: "/kvkk-aydinlatma-metni",
+        fixErrors: "Your message has not been sent yet. Please check:",
+        consentShort: "Privacy Notice consent",
         submitting: "Sending...",
         submit: "Send",
         successTitle: "Message Sent!",
@@ -109,6 +112,16 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
     } = useForm<FormData>({
         resolver: zodResolver(buildSchema(locale)),
     });
+
+    const invalidProps = (field: "name" | "email" | "phone" | "message" | "kvkkConsent") =>
+        errors[field] ? { "aria-invalid": true, "aria-describedby": `${field}-error` } : {};
+    const errorLabels = [
+        errors.name && t.labels.name,
+        errors.email && t.labels.email,
+        errors.phone && t.labels.phone,
+        errors.message && t.labels.message,
+        errors.kvkkConsent && t.consentShort,
+    ].filter(Boolean);
 
     // Hizmet paketleri sayfasından ?paket=<id> ile gelindiyse konu ve mesajı paket içeriğiyle doldur
     useEffect(() => {
@@ -175,7 +188,7 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                     </Button>
                 </div>
             ) : (
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
                     {selectedPackage && (
                         <div className="rounded-2xl border border-auryn-magenta/50 bg-auryn-magenta/10 p-5">
                             <div className="flex items-start gap-3">
@@ -222,10 +235,11 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                                     type="text"
                                     id="name"
                                     {...register("name")}
-                                    className="block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
+                                    {...invalidProps("name")}
+                                    className="scroll-mt-40 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400 block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
                                     placeholder={t.placeholders.name}
                                 />
-                                {errors.name && <p className="mt-1 text-sm text-red-400">{errors.name.message}</p>}
+                                {errors.name && <p id="name-error" className="mt-1 text-sm text-red-400">{errors.name.message}</p>}
                             </div>
                         </div>
                         <div>
@@ -237,10 +251,11 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                                     type="email"
                                     id="email"
                                     {...register("email")}
-                                    className="block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
+                                    {...invalidProps("email")}
+                                    className="scroll-mt-40 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400 block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
                                     placeholder={t.placeholders.email}
                                 />
-                                {errors.email && <p className="mt-1 text-sm text-red-400">{errors.email.message}</p>}
+                                {errors.email && <p id="email-error" className="mt-1 text-sm text-red-400">{errors.email.message}</p>}
                             </div>
                         </div>
                         <div>
@@ -252,10 +267,11 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                                     type="tel"
                                     id="phone"
                                     {...register("phone")}
-                                    className="block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
+                                    {...invalidProps("phone")}
+                                    className="scroll-mt-40 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400 block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
                                     placeholder={t.placeholders.phone}
                                 />
-                                {errors.phone && <p className="mt-1 text-sm text-red-400">{errors.phone.message}</p>}
+                                {errors.phone && <p id="phone-error" className="mt-1 text-sm text-red-400">{errors.phone.message}</p>}
                             </div>
                         </div>
                         <div>
@@ -267,7 +283,7 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                                     type="text"
                                     id="company"
                                     {...register("company")}
-                                    className="block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
+                                    className="scroll-mt-40 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400 block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
                                     placeholder={t.placeholders.company}
                                 />
                             </div>
@@ -281,10 +297,9 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                                     type="text"
                                     id="subject"
                                     {...register("subject")}
-                                    className="block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
+                                    className="scroll-mt-40 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400 block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all"
                                     placeholder={t.placeholders.subject}
                                 />
-                                {errors.subject && <p className="mt-1 text-sm text-red-400">{errors.subject.message}</p>}
                             </div>
                         </div>
                         <div className="sm:col-span-2">
@@ -296,10 +311,11 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                                     id="message"
                                     rows={selectedPackage || selectedTier ? 12 : 4}
                                     {...register("message")}
-                                    className="block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all resize-none"
+                                    {...invalidProps("message")}
+                                    className="scroll-mt-40 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-400 block w-full rounded-xl border-0 bg-gray-900/50 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-auryn-magenta/30 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-auryn-magenta sm:text-sm sm:leading-6 transition-all resize-none"
                                     placeholder={t.placeholders.message}
                                 />
-                                {errors.message && <p className="mt-1 text-sm text-red-400">{errors.message.message}</p>}
+                                {errors.message && <p id="message-error" className="mt-1 text-sm text-red-400">{errors.message.message}</p>}
                             </div>
                         </div>
                     </div>
@@ -308,7 +324,8 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                             type="checkbox"
                             id="kvkkConsent"
                             {...register("kvkkConsent")}
-                            className="mt-1 h-4 w-4 rounded border-gray-500 bg-gray-900/50 text-auryn-magenta focus:ring-auryn-magenta"
+                            {...invalidProps("kvkkConsent")}
+                            className="scroll-mt-40 mt-1 h-4 w-4 rounded border-gray-500 bg-gray-900/50 text-auryn-magenta focus:ring-auryn-magenta"
                         />
                         <label htmlFor="kvkkConsent" className="text-sm text-gray-400">
                             {t.consentPrefix}
@@ -318,8 +335,13 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
                             {t.consentSuffix}
                         </label>
                     </div>
-                    {errors.kvkkConsent && <p className="text-sm text-red-400">{errors.kvkkConsent.message}</p>}
+                    {errors.kvkkConsent && <p id="kvkkConsent-error" className="text-sm text-red-400">{errors.kvkkConsent.message}</p>}
                     <div className="mt-10">
+                        {errorLabels.length > 0 && (
+                            <p role="alert" className="mb-4 rounded-xl border border-red-400/50 bg-red-500/10 p-4 text-sm text-red-300">
+                                {t.fixErrors} <strong>{errorLabels.join(", ")}</strong>
+                            </p>
+                        )}
                         <Button type="submit" className="w-full bg-gradient-to-r from-auryn-magenta to-auryn-purple hover:opacity-90 text-white border-0 h-12 rounded-xl text-base font-semibold transition-transform hover:scale-[1.02]" disabled={isSubmitting}>
                             {isSubmitting ? t.submitting : t.submit}
                         </Button>

@@ -10,7 +10,7 @@ const contactSchema = z.object({
     phone: z.string().trim().max(50).optional().or(z.literal("")),
     company: z.string().trim().max(200).optional().or(z.literal("")),
     subject: z.string().trim().max(200).optional().or(z.literal("")),
-    message: z.string().trim().min(10).max(5000),
+    message: z.string().trim().min(2).max(5000),
     // Honeypot: dolu gelirse istek bir bot tarafından gönderilmiştir.
     website: z.string().max(0).optional().or(z.literal("")),
 });

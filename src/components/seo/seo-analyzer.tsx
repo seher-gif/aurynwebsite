@@ -1,5 +1,6 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
@@ -173,6 +174,7 @@ export function SeoAnalyzer({ locale = "tr" }: { locale?: Locale }) {
             });
 
             if (response.ok) {
+                trackEvent("seo_report_request", { page_path: window.location.pathname });
                 alert(t.reportSent);
                 setShowEmailPrompt(false);
             } else {

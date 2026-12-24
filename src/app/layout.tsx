@@ -64,6 +64,7 @@ export const metadata: Metadata = {
 };
 
 import Providers from "@/components/providers/session-provider";
+import { ContactClickTracker } from "@/components/contact-click-tracker";
 import { HeaderScripts, BodyScripts, FooterScripts } from "@/components/digital-tools";
 
 // ... (imports remain the same)
@@ -149,6 +150,7 @@ export default async function RootLayout({
         <Providers>
           {children}
         </Providers>
+        <ContactClickTracker />
         <FooterScripts />
       </body>
     </html>

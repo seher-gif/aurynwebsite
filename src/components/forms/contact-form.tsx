@@ -12,6 +12,7 @@ import { PACKAGES_PATHS, PRICE_SUFFIX, formatPrice, getGroup, getPackage, packag
 import { getTier, type Tier } from "@/lib/sector-tiers";
 import { topicTitle } from "@/lib/sector-nav";
 import { planInquiry } from "@/lib/channel-planner";
+import { leadSource, trackEvent } from "@/lib/analytics";
 
 const MESSAGES = {
     tr: {
@@ -148,8 +149,8 @@ export function ContactForm({ locale = "tr" }: { locale?: Locale }) {
 
             if (response.ok) {
                 // Talebi GA4'te say (kişisel veri gönderilmez)
-                (window as { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
-                    lead_source: window.location.search.slice(1) || "iletisim",
+                trackEvent("generate_lead", {
+                    lead_source: leadSource(window.location.search, "iletisim"),
                 });
                 setIsSuccess(true);
                 reset();

@@ -64,6 +64,7 @@ export const metadata: Metadata = {
 };
 
 import Providers from "@/components/providers/session-provider";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { ContactClickTracker } from "@/components/contact-click-tracker";
 import { HeaderScripts, BodyScripts, FooterScripts } from "@/components/digital-tools";
 
@@ -150,6 +151,7 @@ export default async function RootLayout({
         <Providers>
           {children}
         </Providers>
+        <WhatsAppFloat />
         <ContactClickTracker />
         <FooterScripts />
       </body>

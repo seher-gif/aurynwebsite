@@ -4,7 +4,6 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
-import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/seo/schema";
 import { PRICE_SUFFIX, formatPrice, getPackage } from "@/lib/packages";
 import type { LandingContent } from "@/lib/landing/types";
@@ -73,7 +72,6 @@ export function LandingPage({
             <JsonLd data={breadcrumbSchema([{ name: "Anasayfa", path: "/" }, parent, { name: c.h1, path }])} />
             <JsonLd data={serviceSchema({ locale: "tr", name: c.h1, description: c.metaDesc, path, serviceType: c.metaTitle })} />
             <JsonLd data={faqSchema(c.faq.map(([question, answer]) => ({ question, answer })))} />
-            <WhatsAppFloat />
             <Header />
 
             <main>

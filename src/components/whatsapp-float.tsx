@@ -1,17 +1,21 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
-
+/** Tüm herkese açık sayfalarda görünür (layout.tsx); yönetim ve giriş ekranlarında gizlidir. */
 export function WhatsAppFloat() {
+    const pathname = usePathname() ?? "";
+    if (/^\/(admin|login)(\/|$)/.test(pathname)) return null;
+    const isEnglish = /^\/en(\/|$)/.test(pathname);
+
     return (
         <a
             href="https://wa.me/905468777358"
             target="_blank"
             rel="noopener noreferrer"
             className="fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full shadow-lg hover:scale-110 transition-all"
-            aria-label="WhatsApp ile iletişime geç"
+            aria-label={isEnglish ? "Contact us on WhatsApp" : "WhatsApp ile iletişime geç"}
         >
             <Image
                 src="/whatsapp-gradient.jpg"

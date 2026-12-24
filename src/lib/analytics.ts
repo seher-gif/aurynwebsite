@@ -1,9 +1,11 @@
-type GtagWindow = Window & { gtag?: (...args: unknown[]) => void };
+type GtagWindow = Window & { gtag?: (...args: unknown[]) => void; dataLayer?: unknown[] };
 
-/** GA4'e etkinlik gönderir. Kişisel veri (ad, e-posta, telefon, mesaj) göndermeyin. */
+/** Etkinliği GA4'e (gtag) ve Tag Manager'a (dataLayer) gönderir. GTM'de aynı adlarla GA4 etiketi kurmayın, çift sayar. Kişisel veri (ad, e-posta, telefon, mesaj) göndermeyin. */
 export function trackEvent(name: string, params: Record<string, string> = {}) {
     try {
-        (window as GtagWindow).gtag?.("event", name, params);
+        const w = window as GtagWindow;
+        w.gtag?.("event", name, params);
+        w.dataLayer?.push({ event: name, ...params });
     } catch {
         // Ölçüm hatası sitenin çalışmasını etkilememeli
     }

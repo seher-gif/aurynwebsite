@@ -7,7 +7,6 @@ import { ArrowRight, Search, TrendingUp, Globe, PenTool, Megaphone, BarChart2 } 
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { pageMetadata } from "@/lib/seo/site";
-import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { SectorLinks } from "@/components/sections/sector-links";
 import type { Metadata } from "next";
 
@@ -25,7 +24,6 @@ export default function EnglishHome() {
         <div className="bg-black min-h-screen text-white overflow-x-hidden">
             <JsonLd data={organizationSchema("en")} />
             <JsonLd data={websiteSchema("en")} />
-            <WhatsAppFloat />
             <Header locale="en" />
 
             <main className="isolate">

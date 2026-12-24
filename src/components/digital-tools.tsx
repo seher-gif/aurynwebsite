@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 
+// DİKKAT: Buradaki kodlar çerez onayını beklemez. İzleme/reklam aracı eklemeyin; onlar lib/consent.ts içine girer.
 export async function DigitalTools() {
     try {
         const tools = await prisma.marketingTool.findMany();

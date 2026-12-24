@@ -1,6 +1,7 @@
 import { ContactForm } from "@/components/forms/contact-form";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { MapEmbed } from "@/components/map-embed";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/site";
@@ -75,15 +76,11 @@ export default function IletisimPage() {
                             </div>
                             {/* Map */}
                             <div className="w-full rounded-2xl overflow-hidden shadow-2xl shadow-auryn-magenta/10 border border-white/10 grayscale hover:grayscale-0 transition-all duration-500">
-                                <iframe
+                                <MapEmbed
                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3190.7167999584635!2d30.69476167565416!3d36.89712266223035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14c38fe3a19c0351%3A0x2cf230b5dd15a0ad!2zw5zDp2dlbiwgQWJkaSDEsHBla8OnaSBDZC4gTm86MTMga2F0OjEsIDA3MDQwIE11cmF0cGHFn2EvQW50YWx5YQ!5e0!3m2!1sen!2str!4v1764028803444!5m2!1sen!2str"
-                                    width="100%"
-                                    height="300"
-                                    style={{ border: 0 }}
-                                    allowFullScreen
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                    title="Auryn Dijital Ofis Konumu"
+                                    title="Auryn Dijital konumu"
+                                    label="Haritayı göster"
+                                    note="Harita Google tarafından sunulur ve çerez kullanabilir."
                                 />
                             </div>
                         </div>

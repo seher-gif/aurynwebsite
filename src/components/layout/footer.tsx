@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CookiePreferencesButton } from "@/components/cookie-consent";
 import Image from "next/image";
 import { Instagram, Linkedin } from "lucide-react";
 import type { Locale } from "@/lib/i18n/routes";
@@ -13,6 +14,7 @@ const NAV: Record<Locale, {
     servicesLabel: string;
     companyLabel: string;
     legalLabel: string;
+    cookies: string;
     rights: string;
     services: { name: string; href: string }[];
     company: { name: string; href: string }[];
@@ -26,6 +28,7 @@ const NAV: Record<Locale, {
         servicesLabel: "Hizmetler",
         companyLabel: "Kurumsal",
         legalLabel: "Yasal",
+        cookies: "Çerez Tercihleri",
         rights: "Tüm hakları saklıdır.",
         services: [
             { name: "SEO Optimizasyonu", href: "/hizmetler/seo-optimizasyonu" },
@@ -68,6 +71,7 @@ const NAV: Record<Locale, {
         servicesLabel: "Services",
         companyLabel: "Company",
         legalLabel: "Legal",
+        cookies: "Cookie Preferences",
         rights: "All rights reserved.",
         services: [
             { name: "SEO", href: "/en/services/seo" },
@@ -196,6 +200,11 @@ export function Footer({ locale = "tr" }: { locale?: Locale }) {
                                             </Link>
                                         </li>
                                     ))}
+                                    <li>
+                                        <CookiePreferencesButton className="text-left text-sm leading-6 text-gray-400 hover:text-white hover:translate-x-1 transition-all inline-block">
+                                            {navigation.cookies}
+                                        </CookiePreferencesButton>
+                                    </li>
                                 </ul>
                             </div>
                             <div>

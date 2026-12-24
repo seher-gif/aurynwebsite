@@ -50,7 +50,7 @@ export default function GizlilikPolitikasiPage() {
                                 <li><strong>Analitik (izninizle):</strong> Google Analytics (_ga, _ga_*). Hangi sayfaların ziyaret edildiğini ölçer; en fazla 2 yıl saklanır.</li>
                                 <li><strong>Pazarlama (izninizle):</strong> Meta Pixel (_fbp, _fbc) ve Google Tag Manager üzerinden çalışan reklam etiketleri (_gcl_*). Reklam sonuçlarını ölçer ve ilgi alanına göre reklam gösterilmesini sağlar; genellikle 90 gün saklanır.</li>
                             </ul>
-                            <p>İzin verdiğinizde bu araçların topladığı veriler Google ve Meta tarafından, yurt dışındaki sunucularda da işlenebilir. İletişim sayfasındaki Google Haritalar yalnızca siz haritayı açtığınızda yüklenir ve Google çerezleri kullanabilir.</p>
+                            <p>İzin verdiğinizde bu araçların topladığı veriler Google ve Meta tarafından, yurt dışındaki sunucularda da işlenebilir.</p>
                             <p>
                                 Seçiminizi istediğiniz zaman <CookiePreferencesButton className="font-semibold text-auryn-magenta underline">çerez tercihlerinden</CookiePreferencesButton> değiştirebilir, verdiğiniz izni geri alabilirsiniz.
                             </p>

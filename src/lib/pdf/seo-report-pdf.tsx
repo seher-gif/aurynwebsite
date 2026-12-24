@@ -239,7 +239,7 @@ function SeoReportDocument({ domain, analysis, generatedAt = new Date() }: SeoRe
 
                 <View style={styles.footer} fixed>
                     <Text>Auryn Dijital — Veri Odaklı Dijital Pazarlama & SEO</Text>
-                    <Text>Üçgen, Abdi İpekçi Cd. no:13 kat:1, 07040 Muratpaşa/Antalya — auryndijital.com</Text>
+                    <Text>Yazışma adresi: Üçgen, Abdi İpekçi Cd. no:13 kat:1, 07040 Muratpaşa/Antalya — auryndijital.com</Text>
                 </View>
             </Page>
         </Document>

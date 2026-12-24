@@ -29,6 +29,7 @@ export function OrganizationSchema() {
     return <JsonLd data={schema} />;
 }
 
+/** Hizmet bölgesi işletmesi: açık adres yok, Google İşletme Profili ile aynı saatler. */
 export function LocalBusinessSchema() {
     const schema = {
         "@context": "https://schema.org",
@@ -42,17 +43,19 @@ export function LocalBusinessSchema() {
         "email": ORG.email,
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": ORG.address.streetAddress,
-            "addressLocality": ORG.address.addressLocality,
-            "postalCode": ORG.address.postalCode,
+            "addressLocality": "Antalya",
             "addressCountry": ORG.address.addressCountry,
         },
+        "areaServed": [
+            { "@type": "City", "name": "Antalya" },
+            { "@type": "Country", "name": "Türkiye" },
+        ],
         "priceRange": "$$",
         "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
             "opens": "09:00",
-            "closes": "18:00"
+            "closes": "17:00"
         }
     };
 

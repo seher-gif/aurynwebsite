@@ -196,7 +196,7 @@ export async function sendSEOReport({ to, domain, analysis }: SendSEOReportParam
           <!-- Footer -->
           <div style="margin-top: 30px; padding: 25px; text-align: center; color: #666; font-size: 13px; background: white; border-radius: 8px;">
             <p style="margin: 0 0 10px 0; font-weight: bold; color: #333;">Auryn Dijital - Veri Odaklı Dijital Pazarlama & SEO</p>
-            <p style="margin: 0 0 10px 0;">Üçgen, Abdi İpekçi Cd. no:13 kat:1, 07040 Muratpaşa/Antalya</p>
+            <p style="margin: 0 0 10px 0;">Yazışma adresi: Üçgen, Abdi İpekçi Cd. no:13 kat:1, 07040 Muratpaşa/Antalya</p>
             <p style="margin: 0;">
               <a href="https://www.instagram.com/auryndijital/" style="color: #e51e51; text-decoration: none; margin: 0 10px;">Instagram</a>
               <a href="https://www.linkedin.com/company/auryn-dijital/" style="color: #e51e51; text-decoration: none; margin: 0 10px;">LinkedIn</a>
@@ -302,7 +302,7 @@ export async function sendSEOReportEmail(email: string, url: string, analysisDat
           <!-- Footer -->
           <div style="margin-top: 30px; padding: 25px; text-align: center; color: #666; font-size: 13px; background: white; border-radius: 8px;">
             <p style="margin: 0 0 10px 0; font-weight: bold; color: #333;">Auryn Dijital - Veri Odaklı Dijital Pazarlama & SEO</p>
-            <p style="margin: 0 0 10px 0;">Üçgen, Abdi İpekçi Cd. no:13 kat:1, 07040 Muratpaşa/Antalya</p>
+            <p style="margin: 0 0 10px 0;">Yazışma adresi: Üçgen, Abdi İpekçi Cd. no:13 kat:1, 07040 Muratpaşa/Antalya</p>
             <p style="margin: 0;">
               <a href="https://www.instagram.com/auryndijital/" style="color: #e51e51; text-decoration: none; margin: 0 10px;">Instagram</a>
               <a href="https://www.linkedin.com/company/auryn-dijital/" style="color: #e51e51; text-decoration: none; margin: 0 10px;">LinkedIn</a>

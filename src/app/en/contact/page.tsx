@@ -1,7 +1,6 @@
 import { ContactForm } from "@/components/forms/contact-form";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { MapEmbed } from "@/components/map-embed";
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/site";
@@ -68,20 +67,11 @@ export default function ContactPage() {
                                             <MapPin className="h-6 w-6 text-auryn-magenta" />
                                         </div>
                                         <div>
-                                            <p className="font-semibold text-white">Address</p>
+                                            <p className="font-semibold text-white">Mailing address</p>
                                             <p className="text-gray-400">Üçgen, Abdi İpekçi Cd. no:13 kat:1, 07040 Muratpaşa/Antalya, Turkey</p>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            {/* Map */}
-                            <div className="w-full rounded-2xl overflow-hidden shadow-2xl shadow-auryn-magenta/10 border border-white/10 grayscale hover:grayscale-0 transition-all duration-500">
-                                <MapEmbed
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3190.7167999584635!2d30.69476167565416!3d36.89712266223035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14c38fe3a19c0351%3A0x2cf230b5dd15a0ad!2zw5zDp2dlbiwgQWJkaSDEsHBla8OnaSBDZC4gTm86MTMga2F0OjEsIDA3MDQwIE11cmF0cGHFn2EvQW50YWx5YQ!5e0!3m2!1sen!2str!4v1764028803444!5m2!1sen!2str"
-                                    title="Auryn Dijital location"
-                                    label="Show map"
-                                    note="The map is provided by Google and may use cookies."
-                                />
                             </div>
                         </div>
 

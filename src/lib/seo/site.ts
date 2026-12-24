@@ -12,6 +12,7 @@ export const ORG = {
     logo: `${SITE_URL}/auryn-icon.png`,
     email: "seher@auryndijital.com",
     phone: "+90-531-940-90-65",
+    /** Yazışma adresi (sanal ofis). Müşteri kabul edilen yer gibi gösterme; LocalBusiness şemasına ekleme. */
     address: {
         streetAddress: "Üçgen, Abdi İpekçi Cd. no:13 kat:1",
         addressLocality: "Muratpaşa/Antalya",
